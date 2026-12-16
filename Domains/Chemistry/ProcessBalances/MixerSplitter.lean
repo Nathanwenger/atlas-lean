@@ -41,7 +41,7 @@ Source for the splitter balances: *Introduction to Chemical Engineering Processe
 Wikibooks, [How to Analyze a Recycle System](https://en.wikibooks.org/wiki/Introduction_to_Chemical_Engineering_Processes/How_to_Analyze_a_Recycle_System). -/
 public theorem mixer_splitter_balances {S I K : Type*} [Fintype S] [Fintype I] [Fintype K]
     (inlet : I → S → ℝ) (feed : S → ℝ) (fraction : K → ℝ)
-    (hinlet : ∀ i s, 0 ≤ inlet i s) (_hfeed : ∀ s, 0 ≤ feed s)
+    (hinlet : ∀ i s, 0 ≤ inlet i s)
     (hfraction : ∀ k, 0 ≤ fraction k) (hshares : ∑ k, fraction k = 1) :
     let total (q : S → ℝ) := ∑ s, q s
     let mixed (s : S) := ∑ i, inlet i s
