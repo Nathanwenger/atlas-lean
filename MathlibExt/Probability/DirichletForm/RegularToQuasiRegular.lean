@@ -72,8 +72,8 @@ Röckner–Schmuland, Remark 0.10 and §5(a), give a regular Dirichlet form on a
 non-metrizable Hausdorff space that is not quasi-regular. -/
 theorem isQuasiRegular_of_isRegular {X : Type*} [TopologicalSpace X]
     [TopologicalSpace.MetrizableSpace X] [LocallyCompactSpace X] [SecondCountableTopology X]
-    [MeasurableSpace X] [BorelSpace X] {m : Measure X} [IsFiniteMeasureOnCompacts m]
-    (E : SymmetricForm m) (hD : E.IsDirichletForm) (hreg : E.IsRegular) : E.IsQuasiRegular := by
+    [MeasurableSpace X] {m : Measure X}
+    (E : SymmetricForm m) (hreg : E.IsRegular) : E.IsQuasiRegular := by
   refine ⟨?_, ?_, ?_⟩
   · let K := CompactExhaustion.choice X
     refine ⟨K, ⟨fun _ _ h => K.subset h, K.isClosed, ?_⟩, K.isCompact⟩

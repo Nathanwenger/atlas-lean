@@ -32,8 +32,7 @@ Source: Vedant Aryan, Dev Madhavani, Savan Parikh, Ingrid Slattery and Joshua Ze
 *On 2-Near Perfect Numbers*, INTEGERS 24 (2024), Article A61, Lemma 5
 (`integers-2024-A61-lem-5`). -/
 public theorem omitted_divisors_sum_two_pow_mul_prime_sq {k p d₁ d₂ : ℕ}
-    (hp : p.Prime) (hp2 : p ≠ 2) (hd₁ : d₁ ∣ 2 ^ k * p ^ 2) (hd₂ : d₂ ∣ 2 ^ k * p ^ 2)
-    (hne : d₁ ≠ d₂)
+    (hp : p.Prime) (hp2 : p ≠ 2)
     (hσ : ArithmeticFunction.sigma 1 (2 ^ k * p ^ 2) = 2 * (2 ^ k * p ^ 2) + d₁ + d₂) :
     ((d₁ + d₂ : ℕ) : ℤ) = -(p : ℤ) ^ 2 + (2 ^ (k + 1) - 1) * p + (2 ^ (k + 1) - 1) ∧
       d₁ % 2 ≠ d₂ % 2 := by
