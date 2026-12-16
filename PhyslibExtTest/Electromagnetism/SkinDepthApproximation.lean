@@ -156,7 +156,7 @@ example : satisfiesDispersionEquation 1 1 1 2 (-propagationConstant 1 1 1 2) ∧
   have hα := attenuationConstant_pos_of_sigma_pos 1 1 1 2 (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)
   obtain ⟨-, him⟩ := neg_propagationConstant_not_forward 1 1 1 2 (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
   refine ⟨?_, him, ?_⟩
   · unfold satisfiesDispersionEquation at hsq ⊢
     rw [neg_sq]

@@ -113,8 +113,7 @@ example : 0 < skinDepth 1 1 1 1 ∧
 /-- The opposite root at `sigma = 1` is not the forward root. -/
 example : (-propagationConstant 1 1 1 1).re ≤ 0 ∧
     (-propagationConstant 1 1 1 1).im < 0 :=
-  neg_propagationConstant_not_forward 1 1 1 1 (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num)
+  neg_propagationConstant_not_forward 1 1 1 1 (by norm_num) (by norm_num) (by norm_num)
 
 /-- The opposite-sign equation at `sigma = 1` differs from the stated
 equation. -/

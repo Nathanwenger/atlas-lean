@@ -338,10 +338,9 @@ lemma skinDepth_pos_and_mul_eq_one (epsilon mu omega sigma : ℝ)
 /-! ## D. Root exclusion and sign convention -/
 
 /-- The opposite root has the same square but is not the forward, non-growing root: its real part
-is nonpositive and its imaginary part is negative for `epsilon, mu, omega > 0` and `sigma ≥ 0`. -/
+is nonpositive and its imaginary part is negative for `epsilon, mu, omega > 0` and real `sigma`. -/
 lemma neg_propagationConstant_not_forward (epsilon mu omega sigma : ℝ)
-    (hepsilon : 0 < epsilon) (hmu : 0 < mu) (homega : 0 < omega)
-    (hsigma : 0 ≤ sigma) :
+    (hepsilon : 0 < epsilon) (hmu : 0 < mu) (homega : 0 < omega) :
     (-propagationConstant epsilon mu omega sigma).re ≤ 0 ∧
       (-propagationConstant epsilon mu omega sigma).im < 0 := by
   have hα := attenuationConstant_nonneg epsilon mu omega sigma hepsilon hmu homega
