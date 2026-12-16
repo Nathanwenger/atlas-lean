@@ -15,7 +15,7 @@ import Lean.Elab.Tactic.Omega
 
 namespace MathlibExt.Combinatorics.Coding.SingletonBound
 
-/-- **Singleton bound.** Let $\alpha$ be a nonempty finite alphabet with $q$ letters, and let $n$
+/-- **Singleton bound.** Let $\alpha$ be a finite alphabet with $q$ letters, and let $n$
 and $d$ be natural numbers with $1 \le d \le n$. If $C$ is a set of words of length $n$ over
 $\alpha$ in which any two distinct words are at Hamming distance at least $d$, then $C$ has at
 most $q^{n - d + 1}$ elements.
@@ -29,7 +29,7 @@ Source: R. C. Singleton, "Maximum distance q-nary codes",
 IEEE Transactions on Information Theory 10(2) (1964), 116–118,
 DOI 10.1109/TIT.1964.1053661. -/
 public theorem singleton_bound
-    {α : Type*} [Fintype α] [DecidableEq α] [Nonempty α]
+    {α : Type*} [Fintype α] [DecidableEq α]
     {n d : ℕ}
     (C : Finset (Fin n → α))
     (hd1 : 1 ≤ d)
