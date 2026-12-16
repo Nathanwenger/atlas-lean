@@ -255,7 +255,7 @@ private lemma pairExp_eq {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2)
         ∑ d' : Bool, 1 / 16 * ((if a = a' then 1 - θ else θ) * (if b = b' then 1 - θ else θ) *
           (if c = c' then 1 - θ else θ) * (if d = d' then 1 - θ else θ)) *
           g ![a, b, c, d] ![a', b', c', d'] := by
-  have hk := (transition_kronecker_stochastic 4 θ h0 h1).1
+  have hk := (transition_kronecker_stochastic 4 θ).1
   have hu : uniformPrior 4 = 1 / 16 := by norm_num [uniformPrior]
   rw [pairExp, sum_iv4]
   refine Fintype.sum_congr _ _ fun a => Fintype.sum_congr _ _ fun b =>
@@ -268,7 +268,7 @@ private lemma pairExp_eq {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2)
 
 private lemma transition_half (v w : InheritanceVector 4) :
     transition (1 / 2) v w = uniformPrior 4 := by
-  rw [(transition_kronecker_stochastic 4 (1 / 2) (by norm_num) le_rfl).1, Fin.prod_univ_four]
+  rw [(transition_kronecker_stochastic 4 (1 / 2)).1, Fin.prod_univ_four]
   norm_num [uniformPrior]
 
 section BruteForce
