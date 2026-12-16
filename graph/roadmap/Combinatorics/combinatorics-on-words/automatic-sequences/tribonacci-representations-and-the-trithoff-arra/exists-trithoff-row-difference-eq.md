@@ -4,8 +4,7 @@ Let $T_0 = T_1 = 0$, $T_2 = 1$ and
 $T_{m+3} = T_{m+2} + T_{m+1} + T_m$ be the Tribonacci numbers, and for a finite word
 $w = (w_0, \dots, w_{\ell-1})$ of natural-number digits, listed from the least significant
 digit, let $[w]_T = \sum_{i=0}^{\ell-1} w_i T_{i+3}$ be its Tribonacci value. Let
-$a = (a_0, \dots, a_{\ell-1})$ be a Tribonacci representation of a natural number $n$ (all
-digits $0$ or $1$, no three consecutive ones, and $[a]_T = n$), and let
+$a = (a_0, \dots, a_{\ell-1})$ be a finite word of natural-number digits, and let
 $b = (b_0, \dots, b_\ell)$ be the word with $b_i = a_i + a_{i-1}$, where $a_{-1} = a_\ell = 0$
 (the product $11 \cdot a$ computed digit-wise without carries). For $k \ge 0$ write $0^k a$ for
 the word $(0, \dots, 0, a_0, \dots, a_{\ell-1})$ with $k$ zeros placed before $a_0$, that is, at
