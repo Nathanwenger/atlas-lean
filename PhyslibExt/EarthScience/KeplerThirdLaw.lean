@@ -50,12 +50,11 @@ For a stipulated inverse-square circular orbit, `v² = G * M / r` and `T = 2πr 
 
 namespace EarthScience
 
-set_option linter.unusedVariables false in
 /-- Kepler's third law for a stipulated circular orbit: `v ^ 2 = G * M / r`
-and `T = 2 * π * r / v` with `G, M, r, v > 0` imply
+and `T = 2 * π * r / v` with `G, M, r > 0` imply
 `T ^ 2 = 4 * π ^ 2 * r ^ 3 / (G * M)`. -/
 theorem kepler_third_law {G M r v T : ℝ} (hG : 0 < G) (hM : 0 < M)
-    (hr : 0 < r) (hv : 0 < v)
+    (hr : 0 < r)
     (hbal : v ^ 2 = G * M / r) (hT : T = 2 * Real.pi * r / v) :
     T ^ 2 = 4 * Real.pi ^ 2 * r ^ 3 / (G * M) := by
   rw [hT, div_pow, hbal]
@@ -66,11 +65,10 @@ theorem kepler_third_law {G M r v T : ℝ} (hG : 0 < G) (hM : 0 < M)
   field_simp
   ring
 
-set_option linter.unusedVariables false in
-/-- Circular-orbit speed: for `G, M, r, v > 0` with `v ^ 2 = G * M / r`,
+/-- Circular-orbit speed: for `r, v > 0` and real `G, M` with `v ^ 2 = G * M / r`,
 `v = Real.sqrt (G * M / r)`. -/
-theorem kepler_circular_speed {G M r v : ℝ} (hG : 0 < G) (hM : 0 < M)
-    (hr : 0 < r) (hv : 0 < v) (hbal : v ^ 2 = G * M / r) :
+theorem kepler_circular_speed {G M r v : ℝ}
+    (_hr : 0 < r) (hv : 0 < v) (hbal : v ^ 2 = G * M / r) :
     v = Real.sqrt (G * M / r) := by
   have h : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.le
   rw [hbal] at h
