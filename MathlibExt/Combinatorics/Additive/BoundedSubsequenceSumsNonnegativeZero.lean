@@ -69,7 +69,7 @@ public theorem card_boundedSubsequenceSums_ge_of_nonneg_zero {m : ℕ} (hm : 1 �
       boundedSubsequenceSums α β (repetitionSequence (Fin.cons 0 b) t) =
         generalizedHFoldSumset (Fin.cons 0 b) r (h - β) :=
     boundedSubsequenceSums_eq_generalizedHFoldSumset_of_zero_mem b hb.injective
-      (fun i => (hpos i).ne') t ht h hh α β hα hβ hαβ
+      (fun i => (hpos i).ne') t h hh α β hβ hαβ
   obtain ⟨hlower, heq⟩ :=
     yangChen_card_generalizedHFoldSumset_ge_and_eq_indices r hr (h - β) (by omega) hcap
   constructor
