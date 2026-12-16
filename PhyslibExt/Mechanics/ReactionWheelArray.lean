@@ -66,15 +66,11 @@ Control*, Springer, 2014, Section 3.3.5, https://doi.org/10.1007/978-1-4939-0802
 H. Schaub and J. L. Junkins, *Analytical Mechanics of Space Systems*, 4th edition, AIAA, 2018,
 Section 4.3, https://doi.org/10.2514/4.105210. -/
 public theorem reactionWheelArray_dynamics
-    (m : ℕ) (hm : 3 ≤ m)
-    (a : Fin m → Fin 3 → ℝ) (ha : ∀ i, a i ⬝ᵥ a i = 1)
-    (Iw : Fin m → ℝ) (hIw : ∀ i, 0 < Iw i)
-    (Jtotal Js : Matrix (Fin 3) (Fin 3) ℝ)
-    (hJs : Js = Jtotal - ∑ i : Fin m, Iw i • Matrix.vecMulVec (a i) (a i))
-    (hpos : Js.PosDef)
-    (ω : ℝ → Fin 3 → ℝ) (Ω h τw : ℝ → Fin m → ℝ)
+    (m : ℕ)
+    (a : Fin m → Fin 3 → ℝ)
+    (Js : Matrix (Fin 3) (Fin 3) ℝ)
+    (ω : ℝ → Fin 3 → ℝ) (h τw : ℝ → Fin m → ℝ)
     (τext : ℝ → Fin 3 → ℝ)
-    (hrotor : ∀ t i, h t i = Iw i * (a i ⬝ᵥ ω t + Ω t i))
     (hω : Differentiable ℝ ω)
     (hh : ∀ t, HasDerivAt h (τw t) t)
     (R : ℝ → Matrix.specialOrthogonalGroup (Fin 3) ℝ)
@@ -97,12 +93,6 @@ public theorem reactionWheelArray_dynamics
         τext t - ω t ⨯₃ (Aw *ᵥ h t))
     := by
   classical
-  have _ := hm
-  have _ := ha
-  have _ := hIw
-  have _ := hJs
-  have _ := hpos
-  have _ := hrotor
   dsimp only
   let Aw : Matrix (Fin 3) (Fin m) ℝ := Matrix.of (fun j i => a i j)
   let HB : ℝ → Fin 3 → ℝ := fun t => Js *ᵥ ω t + Aw *ᵥ h t
