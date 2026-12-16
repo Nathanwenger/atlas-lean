@@ -74,7 +74,7 @@ uniform and its law is the same for all $z$. The empty coalition has the unique 
 
 Source: Dan Boneh and Victor Shoup, *A Graduate Course in Applied Cryptography*, version 0.6,
 Section 22.5.1, Construction 22.1, p. 977 (additive sharing step over $\mathbb Z_q$). -/
-theorem additive_sharing_spec [Fintype G] (_hm : 1 ≤ m) (z : G) :
+theorem additive_sharing_spec [Fintype G] (z : G) :
     (∀ r : Fin m → G, ∑ i, Fin.snoc r (z - ∑ k, r k) i = z) ∧
     (∀ s : Finset (Fin (m + 1)), s ≠ Finset.univ →
       viewDistOf (uniformOfFintype (Fin m → G)) (fun r w => Fin.snoc r (w - ∑ k, r k)) s z =

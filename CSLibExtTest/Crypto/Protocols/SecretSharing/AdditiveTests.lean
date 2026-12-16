@@ -71,7 +71,7 @@ example :
     viewDistOf (uniformOfFintype (Fin 2 → ZMod 3)) shareThree {0, 2} 1 =
       viewDistOf (uniformOfFintype (Fin 2 → ZMod 3)) shareThree {0, 2} 2 := by
   have hs : ({0, 2} : Finset (Fin 3)) ≠ Finset.univ := by decide
-  exact ((additive_sharing_spec (m := 2) (by decide) (1 : ZMod 3)).2 _ hs).trans
-    ((additive_sharing_spec (m := 2) (by decide) (2 : ZMod 3)).2 _ hs).symm
+  exact ((additive_sharing_spec (m := 2) (1 : ZMod 3)).2 _ hs).trans
+    ((additive_sharing_spec (m := 2) (2 : ZMod 3)).2 _ hs).symm
 
 end Cslib.Crypto.Protocols.SecretSharing

@@ -29,9 +29,8 @@ open MeasureTheory intervalIntegral
 
 namespace MathlibExt.Biology.Biophysics.CompartmentKinetics.TwoCompartment
 
-set_option linter.unusedVariables false in
 /-- **Peripheral amount nonnegativity without return flow (Duhamel form).** With nonnegative
-transfer `k12 ≥ 0`, peripheral loss rate `k21 ≥ 0`, central elimination `k10 ≥ 0` and dose `D ≥ 0`,
+transfer `k12 ≥ 0`, real rates `k21, k10` and dose `D ≥ 0`,
 the Duhamel integral `∫ s in 0..a, exp (-k21 (a - s)) * (k12 * D * exp (-(k10+k12) s))` is
 nonnegative at `a ≥ 0`: mass transferred in is nonnegative and decays without sign change. It is the
 peripheral amount of a two-compartment model without return flow, whose central amount is
@@ -39,8 +38,7 @@ peripheral amount of a two-compartment model without return flow, whose central 
 the system. With transfer back to the central compartment at rate `k21 > 0` (with `k12 > 0` and
 `D > 0`), as in the two-compartment generator, it is not the peripheral amount. -/
 lemma peripheral_amount_nonneg {k10 k12 k21 D a : ℝ}
-    (hk10 : 0 ≤ k10) (hk12 : 0 ≤ k12) (hk21 : 0 ≤ k21) (hD : 0 ≤ D)
-    (ha : 0 ≤ a) :
+    (hk12 : 0 ≤ k12) (hD : 0 ≤ D) (ha : 0 ≤ a) :
     0 ≤ ∫ s in (0:ℝ)..a,
       Real.exp (-k21 * (a - s)) * (k12 * (D * Real.exp (-(k10 + k12) * s))) := by
   apply intervalIntegral.integral_nonneg ha
