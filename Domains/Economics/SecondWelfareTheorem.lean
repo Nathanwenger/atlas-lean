@@ -498,17 +498,15 @@ theorem exists_isQuasiSupportingPrice {I L : Type*} [Fintype I] [Fintype L]
       exact (hI ⟨i⟩).elim
 
 /-- From the quasi-equilibrium consumer condition to budget optimality (MWG Prop. 16.D.2): with
-continuous utilities and nonnegative bundles `x i`, if every consumer has a strictly cheaper
-nonnegative bundle, the quasi-equilibrium consumer condition implies budget optimality. -/
+continuous utilities, if every consumer has a strictly cheaper nonnegative bundle, the
+quasi-equilibrium consumer condition implies budget optimality. -/
 theorem isBudgetOptimal_of_cheaper {I L : Type*} [Fintype L]
     {u : I → (L → ℝ) → ℝ} {p : L → ℝ} {x : I → L → ℝ}
     (hcont : ∀ i, ContinuousOn (u i) (consumptionSet L))
-    (hxX : ∀ i, x i ∈ consumptionSet L)
     (hq : IsQuasiSupportingPrice u p x)
     (hcheap : ∀ i, ∃ z ∈ consumptionSet L, value p z < value p (x i)) :
     IsBudgetOptimal u p x := by
   intro i z hzX hle
-  have _ := hxX i
   by_contra hnge
   have hnge : u i (x i) < u i z := lt_of_not_ge hnge
   obtain ⟨c, hcX, hc_lt⟩ := hcheap i
@@ -588,6 +586,6 @@ theorem isEquilibriumWithTransfers_of_cheaper {I L : Type*} [Fintype I] [Fintype
     (hcheap : ∀ i, ∃ z ∈ consumptionSet L, value p z < value p (x i)) :
     IsEquilibriumWithTransfers u ω p x := by
   obtain ⟨hpne, hfeas, hsupp⟩ := hq
-  exact ⟨hpne, hfeas, isBudgetOptimal_of_cheaper hcont hfeas.1 hsupp hcheap⟩
+  exact ⟨hpne, hfeas, isBudgetOptimal_of_cheaper hcont hsupp hcheap⟩
 
 end MathlibExt.Economics.SecondWelfareTheorem

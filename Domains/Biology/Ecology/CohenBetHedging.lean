@@ -239,7 +239,7 @@ theorem full_germination_optimal_iff {Ω : Type*} [MeasurableSpace Ω]
     linarith
 
 /-- **Strict concavity of the long-run growth rate.** In Cohen's 1966 seed-bank model (a derived
-property), under the hypotheses of the criterion (`μ` a probability measure, `0 < s < 1`, `Y`
+property), for a probability measure `μ`, `0 < s`, and `Y`
 measurable with `Y > 0` and `log Y`, `1 / Y` integrable), if moreover `Y` is not almost surely equal
 to the dormant survival `s` (it is not the case that `Y = s` almost everywhere), then
 `ρ(H) = E[log(H Y + (1 - H) s)]` is strictly concave on `[0, 1]`. (If `Y = s` almost surely, `ρ` is
@@ -249,11 +249,10 @@ Source: Model provenance — D. Cohen, "Optimizing reproduction in a randomly va
 J. Theor. Biol. 12 (1966) 119–129, doi:10.1016/0022-5193(66)90188-3; strict concavity derived
 from strict concavity of `log`. -/
 theorem growthRate_strictConcaveOn {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) (Y : Ω → ℝ)
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (s : ℝ) (hs₀ : 0 < s) (Y : Ω → ℝ)
     (hY : Measurable Y) (hpos : ∀ ω, 0 < Y ω) (hlog : Integrable (fun ω => Real.log (Y ω)) μ)
     (hinv : Integrable (fun ω => (Y ω)⁻¹) μ) (hns : ¬ Y =ᵐ[μ] fun _ => s) :
     StrictConcaveOn ℝ (Set.Icc 0 1) (growthRate μ Y s) := by
-  have _modelBound : s < 1 := hs₁
   refine ⟨convex_Icc 0 1, fun x hx y hy hxy a b ha hb hab => ?_⟩
   have hz : a * x + b * y ∈ Set.Icc (0 : ℝ) 1 :=
     (convex_Icc (0 : ℝ) 1) hx hy ha.le hb.le hab
