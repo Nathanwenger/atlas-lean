@@ -1,7 +1,7 @@
 # A floor inequality for perimeter counts
 
 Let $d$, $a$ and $n$ be natural numbers with
-$d \ge 1$, $a \ge 1$, $2a < d + 3$ and $a \le n$. Then
+$d \ge 1$, $a \ge 1$ and $a \le n$. Then
 $\lfloor \lfloor (n - a)/(d + 1) \rfloor / 2 \rfloor \le \lfloor (n - a)/(d + 3) \rfloor$
 and
 $\lfloor (\lfloor (n - a)/(d + 1) \rfloor + 1) / 2 \rfloor \le \lfloor (n + a)/(d + 3) \rfloor$.
