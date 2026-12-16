@@ -1,7 +1,7 @@
 # Rational solutions of the bisector equation for square-free $d > 1$
 
-Let $d > 1$ be a
-square-free integer and let $a, b, c$ be rational numbers with $|a| \ne |b|$ and
+Let $d > 1$ be an
+integer and let $a, b, c$ be rational numbers with $|a| \ne |b|$ and
 
 $$(a - c)^2 (b^2 + 1) = (b - c)^2 (a^2 + 1).$$
 
