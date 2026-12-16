@@ -248,7 +248,7 @@ private lemma sum_iv4 (f : InheritanceVector 4 → ℝ) :
   simp only [Fintype.sum_prod_type]
   rfl
 
-private lemma pairExp_eq {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2)
+private lemma pairExp_eq {θ : ℝ}
     (g : InheritanceVector 4 → InheritanceVector 4 → ℝ) :
     pairExp θ g =
       ∑ a : Bool, ∑ b : Bool, ∑ c : Bool, ∑ d : Bool, ∑ a' : Bool, ∑ b' : Bool, ∑ c' : Bool,
@@ -277,52 +277,52 @@ variable {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2)
 include h0 h1
 
 private lemma pairExp_piV : pairExp θ (fun v _ => piV v) = 1 / 2 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [piV, patV, matV]
   ring
 
 private lemma pairExp_patV : pairExp θ (fun v _ => patV v) = 1 / 2 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [patV]
   ring
 
 private lemma pairExp_matV : pairExp θ (fun v _ => matV v) = 1 / 2 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [matV]
   ring
 
 private lemma pairExp_k2V : pairExp θ (fun v _ => k2V v) = 1 / 4 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [k2V, patV, matV]
   ring
 
 private lemma pairExp_patV_patV :
     pairExp θ (fun v w => patV v * patV w) = 1 / 4 * (1 + (1 - 2 * θ) ^ 2) := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [patV]
   ring
 
 private lemma pairExp_matV_matV :
     pairExp θ (fun v w => matV v * matV w) = 1 / 4 * (1 + (1 - 2 * θ) ^ 2) := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [matV]
   ring
 
 private lemma pairExp_piV_piV :
     pairExp θ (fun v w => piV v * piV w) = 1 / 4 + (1 - 2 * θ) ^ 2 / 8 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [piV, patV, matV]
   ring
 
 private lemma pairExp_k2V_k2V :
     pairExp θ (fun v w => k2V v * k2V w) = (1 / 4 * (1 + (1 - 2 * θ) ^ 2)) ^ 2 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [k2V, patV, matV]
   ring
 
 private lemma pairExp_piV_k2V :
     pairExp θ (fun v w => piV v * k2V w) = (1 + (1 - 2 * θ) ^ 2) / 8 := by
-  rw [pairExp_eq h0 h1]
+  rw [pairExp_eq]
   simp [piV, k2V, patV, matV]
   ring
 
