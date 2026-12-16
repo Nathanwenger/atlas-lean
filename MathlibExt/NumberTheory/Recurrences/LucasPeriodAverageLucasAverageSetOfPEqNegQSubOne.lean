@@ -211,8 +211,8 @@ private theorem sum_odd_of_even_p (params : LucasSequenceParams)
     have hqmod : -params.q ≡ -1 [ZMOD 4] := by change (-params.q) % 4 = -1 % 4; omega
     exact (lucasU_sum_not_dvd_of_p_two_mod_four params hpmod hqmod).2.2 n hn hs
 
-/-- **Period and average sets when $P = -Q - 1$.** Let $P$ and $Q \ne 0$ be integers forming a
-nondegenerate Lucas pair with $P = -Q - 1$, so that the roots of $x^2 - Px + Q$ are $-Q$ and $-1$,
+/-- **Period and average sets when $P = -Q - 1$.** Let $P$ and $Q \ne 0$ be integers with
+$P = -Q - 1$, so that the roots of $x^2 - Px + Q$ are $-Q$ and $-1$,
 and let $U$ be the Lucas sequence given by $U_0 = 0$, $U_1 = 1$ and
 $U_{k+2} = P U_{k+1} - Q U_k$. Write $\pi_U(n)$ for the period of $U$ modulo $n$, $S(U)$ for the
 set of positive integers $n$ coprime to $Q$ with $\pi_U(n) \mid n$, $S'(U)$ for the set of
@@ -232,7 +232,7 @@ Source: Michal Křížek and Lawrence Somer, *Period Lengths Modulo n and Averag
 Second Order Linear Recurrences*, INTEGERS 24 (2024), Article A36, Theorem 2.27
 (`integers-2024-A36-thm-2-27`). -/
 public theorem lucasAverageSet_of_p_eq_neg_q_sub_one (params : LucasSequenceParams)
-    (hnd : IsNondegenerateLucasPair params.p params.q) (hp : params.p = -params.q - 1) :
+    (hp : params.p = -params.q - 1) :
     (∀ n : ℕ, 1 < n → IsCoprime (n : ℤ) params.q → Even (lucasUPeriod params n)) ∧
     (Even params.q → ∀ n : ℕ, (n : ℤ) ∣ params.q → Even n → lucasAllAveragesIntegral params n) ∧
     (Even params.p → ∀ n : ℕ, 1 < n → n ∈ lucasPeriodSet params →
