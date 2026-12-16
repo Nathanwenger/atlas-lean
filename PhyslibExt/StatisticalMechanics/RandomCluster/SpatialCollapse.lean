@@ -66,12 +66,10 @@ variable {d : ℕ}
 ## A. Collapse on growing boxes
 -/
 
-set_option linter.unusedVariables false in
 /-- If the non-bulk edges of `Λ_n` number at most `C` times the boundary of `Λ_n`, their fraction
 is at most `C` times the boundary-to-edge ratio. -/
-lemma spc_boundaryFraction_le_surfaceVolume (n : ℕ) (C : ℝ) (hC : 0 ≤ C)
+lemma spc_boundaryFraction_le_surfaceVolume (n : ℕ) (C : ℝ)
     (In : Finset (Sym2 (boxVerts d n)))
-    (hIE : In ⊆ (boxGraph d n).edgeFinset)
     (hbd : ((boxGraph d n).edgeFinset.card - In.card : ℝ)
       ≤ C * (Finset.univ.filter (boxBoundary d n)).card)
     (hEpos : 0 < (boxGraph d n).edgeFinset.card) :
