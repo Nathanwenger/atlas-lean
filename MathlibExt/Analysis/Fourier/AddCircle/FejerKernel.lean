@@ -263,7 +263,9 @@ lemma sum_range_fourier_shift_pos (N : ℕ) (x : AddCircle T) :
   congr 2
   omega
 
-/-- **The sum of Dirichlet kernels is a squared modulus.** Let $T > 0$ and, for $n \in \mathbb{Z}$,
+omit [Fact (0 < T)] in
+/-- **The sum of Dirichlet kernels is a squared modulus.** Let $T \in \mathbb{R}$ and, for
+$n \in \mathbb{Z}$,
 let $e_n(x) = e^{2\pi i n x / T}$ be the $n$-th Fourier character on the circle
 $\mathbb{R}/T\mathbb{Z}$. For every natural number $N$ and every $x \in \mathbb{R}/T\mathbb{Z}$,
 put $G = \sum_{k=0}^{N} e_k(x)$. Then the iterated sum of Dirichlet kernels satisfies
@@ -310,7 +312,9 @@ theorem fejer_dirichlet_sum_eq_sq (N : ℕ) (x : AddCircle T) :
     rw [h_union, Finset.sum_union h_disj1, Finset.sum_union h_disj2, Finset.sum_singleton]
     ring
 
-/-- **The Fejér kernel as a squared modulus.** Let $T > 0$ and, for $k \in \mathbb{Z}$, let
+omit [Fact (0 < T)] in
+/-- **The Fejér kernel as a squared modulus.** Let $T \in \mathbb{R}$ and, for $k \in \mathbb{Z}$,
+let
 $e_k(x) = e^{2\pi i k x / T}$ be the $k$-th Fourier character on the circle
 $\mathbb{R}/T\mathbb{Z}$. For every natural number $N$ and every $x \in \mathbb{R}/T\mathbb{Z}$,
 the $N$-th Fejér kernel satisfies $K_N(x) = \frac{1}{N+1} \left|\sum_{k=0}^{N} e_k(x)\right|^2$.
@@ -328,7 +332,9 @@ theorem fejerKernel_eq_ofReal (N : ℕ) (x : AddCircle T) :
     rw [fejer_dirichlet_sum_eq_sq, mul_conj]
   rw [h_inv, h_sum, ← Complex.ofReal_mul]
 
-/-- **Nonnegativity of the Fejér kernel.** Let $T > 0$. For every natural number $N$ and every
+omit [Fact (0 < T)] in
+/-- **Nonnegativity of the Fejér kernel.** Let $T \in \mathbb{R}$. For every natural number $N$
+and every
 $x \in \mathbb{R}/T\mathbb{Z}$, the real part of the $N$-th Fejér kernel at $x$ is nonnegative:
 $\operatorname{Re} K_N(x) \ge 0$. -/
 theorem fejerKernel_nonneg (N : ℕ) (x : AddCircle T) :
