@@ -175,7 +175,7 @@ theorem numClustersWired_eq_card (ω : Sym2 V → Bool) :
       = Fintype.card (wiredGraph G bdry ω).ConnectedComponent := by
   rw [numClustersWired, Nat.card_eq_fintype_card]
 
-omit [DecidablePred bdry] in
+omit [DecidableEq V] [DecidableRel G.Adj] [DecidablePred bdry] in
 theorem numClustersWired_le_numClustersFree (ω : Sym2 V → Bool) :
     numClustersWired G bdry ω ≤ numClustersFree G ω :=
   SimpleGraph.ConnectedComponent.card_le_card_of_le (openGraph_le_wiredGraph G bdry ω)
@@ -203,7 +203,7 @@ omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] [DecidablePred bdry] in
 theorem numClusters_periodic (ω : Sym2 V → Bool) :
     numClusters G bdry BoundaryCondition.periodic ω = numClustersFree G ω := rfl
 
-omit [DecidablePred bdry] in
+omit [DecidableEq V] [DecidableRel G.Adj] [DecidablePred bdry] in
 theorem numClusters_wired_le_free (ω : Sym2 V → Bool) :
     numClusters G bdry BoundaryCondition.wired ω
       ≤ numClusters G bdry BoundaryCondition.free ω :=
