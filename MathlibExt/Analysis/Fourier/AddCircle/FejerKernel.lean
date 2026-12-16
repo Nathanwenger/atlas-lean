@@ -103,8 +103,9 @@ theorem integral_dirichlet_sum (k : ℕ) :
     simp [hn.1]
   rw [this, add_zero]
 
-set_option linter.unusedSectionVars false in
-/-- **Symmetry of the Fejér kernel.** Let $T > 0$. For every natural number $N$ and every
+omit [Fact (0 < T)] in
+/-- **Symmetry of the Fejér kernel.** Let $T \in \mathbb{R}$. For every natural number $N$
+and every
 $x \in \mathbb{R}/T\mathbb{Z}$, the $N$-th Fejér kernel satisfies $K_N(-x) = K_N(x)$. -/
 theorem fejerKernel_symmetric (N : ℕ) (x : AddCircle T) :
     fejerKernel N (-x) = fejerKernel N x := by
@@ -152,8 +153,9 @@ private lemma sum_odd_eq_sq (N : ℕ) :
   | zero => simp
   | succ n ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
 
-set_option linter.unusedSectionVars false in
-/-- **Pointwise bound for the Fejér kernel.** Let $T > 0$ and $N \in \mathbb{N}$. For every point
+omit [Fact (0 < T)] in
+/-- **Pointwise bound for the Fejér kernel.** Let $T \in \mathbb{R}$ and $N \in \mathbb{N}$.
+For every point
 $x$ of the circle $\mathbb{R}/T\mathbb{Z}$, the $N$-th Fejér kernel satisfies
 $|K_N(x)| \le N + 1$.
 
@@ -192,8 +194,9 @@ theorem norm_fejerKernel_le (N : ℕ) (x : AddCircle T) :
     ≤ ((N : ℝ) + 1)⁻¹ * ((N : ℝ) + 1) ^ 2 := by gcongr
     _ = (N : ℝ) + 1 := by field_simp
 
-set_option linter.unusedSectionVars false in
-/-- **Continuity of the Fejér kernel.** Let $T > 0$. For every natural number $N$, the $N$-th
+omit [Fact (0 < T)] in
+/-- **Continuity of the Fejér kernel.** Let $T \in \mathbb{R}$. For every natural number $N$,
+the $N$-th
 Fejér kernel $K_N$ is a continuous function from the circle $\mathbb{R}/T\mathbb{Z}$ to
 $\mathbb{C}$. -/
 theorem fejerKernel_continuous (N : ℕ) : Continuous (fejerKernel (T := T) N) := by
@@ -230,8 +233,9 @@ private lemma sum_range_add_eq_sum_Icc (f : ℤ → ℂ) (a b : ℤ) (N : ℕ) (
   simp only [Function.Embedding.trans_apply, Nat.castEmbedding_apply, addLeftEmbedding_apply,
     add_comm]
 
-set_option linter.unusedSectionVars false in
-/-- **Reindexing a sum of Fourier characters, negative range.** Let $T > 0$, let
+omit [Fact (0 < T)] in
+/-- **Reindexing a sum of Fourier characters, negative range.** Let $T \in \mathbb{R}$,
+let
 $e_n(t) = e^{2\pi i n t / T}$ be the $n$-th Fourier character on the circle
 $\mathbb{R}/T\mathbb{Z}$, and let $N \in \mathbb{N}$. For every point $x$ of the circle,
 $\sum_{k=0}^{N} e_{k-(N+1)}(x) = \sum_{n=-(N+1)}^{-1} e_n(x)$.
@@ -243,8 +247,9 @@ lemma sum_range_fourier_shift_neg (N : ℕ) (x : AddCircle T) :
     ∑ n ∈ Finset.Icc (-(↑(N + 1) : ℤ)) (-1 : ℤ), (fourier n x : ℂ) :=
   sum_range_add_eq_sum_Icc (fun n => fourier n x) (-(↑(N + 1) : ℤ)) (-1) N (by push_cast; ring)
 
-set_option linter.unusedSectionVars false in
-/-- **Reindexing a sum of Fourier characters, positive range.** Let $T > 0$, let
+omit [Fact (0 < T)] in
+/-- **Reindexing a sum of Fourier characters, positive range.** Let $T \in \mathbb{R}$,
+let
 $e_n(t) = e^{2\pi i n t / T}$ be the $n$-th Fourier character on the circle
 $\mathbb{R}/T\mathbb{Z}$, and let $N \in \mathbb{N}$. For every point $x$ of the circle,
 $\sum_{k=0}^{N} e_{(N+1)-k}(x) = \sum_{n=1}^{N+1} e_n(x)$. -/

@@ -105,10 +105,10 @@ lemma mem_of_liesOver (𝔭 : HeightOneSpectrum A) (𝔮 : HeightOneSpectrum B)
   Ideal.mem_of_liesOver 𝔮.asIdeal 𝔭.asIdeal a
 
 set_option maxHeartbeats 800000 in
-set_option linter.unusedSectionVars false in
+omit [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsIntegralClosure B A L] in
 /-- **The adic valuation of a prime lying over extends the adic valuation below.** Let $A$ be a
-Dedekind domain with fraction field $K$, let $L$ be a finite separable extension of $K$, and let
-$B$ be a Dedekind domain that is the integral closure of $A$ in $L$ and has fraction field $L$.
+Dedekind domain with fraction field $K$, let $L$ be a field extension of $K$, and let $B$ be a
+Dedekind domain $A$-algebra with fraction field $L$.
 If $\mathfrak{q}$ is a height-one prime of $B$ lying over a height-one prime $\mathfrak{p}$ of
 $A$, then the $\mathfrak{q}$-adic valuation of $L$ extends the $\mathfrak{p}$-adic valuation of
 $K$: its restriction to $K$ is equivalent to the $\mathfrak{p}$-adic valuation of $K$. -/
@@ -240,10 +240,10 @@ theorem dvr_overring_equiv
       exact absurd ((hIdeal n).mp hn) (not_lt.mpr (ge_of_eq h))
 
 set_option maxHeartbeats 800000 in
-set_option linter.unusedSectionVars false in
+omit [FiniteDimensional K L] [Algebra.IsSeparable K L] in
 /-- **Each extension of a prime-adic valuation comes from some prime above.** Let $A$ be a
-Dedekind domain with fraction field $K$, let $L$ be a finite separable extension of $K$, and let
-$B$ be a Dedekind domain that is the integral closure of $A$ in $L$ and has fraction field $L$.
+Dedekind domain with fraction field $K$, let $L$ be a field extension of $K$, and let $B$ be a
+Dedekind domain that is the integral closure of $A$ in $L$ and has fraction field $L$.
 Let $\mathfrak{p}$ be a height-one prime of $A$, and let $w$ be a valuation on $L$ with values in
 the multiplicative group $\mathbb{Z}$ with a zero adjoined whose restriction to $K$ is equivalent
 to the $\mathfrak{p}$-adic valuation of $K$. Then there is a height-one prime $\mathfrak{q}$ of $B$
