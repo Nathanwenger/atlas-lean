@@ -1,6 +1,6 @@
 # Control barrier functions keep the safe set forward invariant
 
-Let $D \subseteq \mathbb{R}^n$ be open, let $f : D \to \mathbb{R}^n$ and $g : D \to \mathbb{R}^{n \times m}$ be locally Lipschitz, and consider $\dot x = f(x) + g(x) u$. Let $h : D \to \mathbb{R}$ be continuously differentiable, $C = \{x \in D : h(x) \ge 0\}$, and $L_f h = \nabla h \cdot f$, $L_g h = \nabla h^\top g$. Let $\alpha : \mathbb{R} \to \mathbb{R}$ be strictly increasing with $\alpha(0) = 0$ (an extended class-$\mathcal{K}$ function). Call $u$ admissible at $x$ if $L_f h(x) + L_g h(x) u \ge -\alpha(h(x))$.
+Let $D \subseteq E$ be open in a real inner product space $E$ (e.g. $\mathbb{R}^n$), let $f : E \to E$ and $g : E \to \mathcal{L}(U, E)$ with $U$ finite-dimensional, and consider $\dot x = f(x) + g(x) u$. Let $h : D \to \mathbb{R}$ be continuously differentiable, $C = \{x \in D : h(x) \ge 0\}$, and $L_f h = \nabla h \cdot f$, $L_g h = \nabla h^\top g$. Let $\alpha : \mathbb{R} \to \mathbb{R}$ be strictly increasing with $\alpha(0) = 0$ (an extended class-$\mathcal{K}$ function). Call $u$ admissible at $x$ if $L_f h(x) + L_g h(x) u \ge -\alpha(h(x))$.
 
 1. **Forward invariance.** If $k : D \to \mathbb{R}^m$ is locally Lipschitz and $k(x)$ is admissible at every $x \in D$, then every solution of $\dot x = f(x) + g(x)k(x)$ with $x(0) \in C$ stays in $C$ on its whole interval of existence.
 2. **Minimal safety filter.** For a nominal input $k_0(x)$, the quadratic program $\min_u \tfrac12\|u - k_0(x)\|^2$ subject to admissibility has, when $L_g h(x) \ne 0$, the unique solution
