@@ -395,12 +395,8 @@ public theorem dose_threshold_epidemic
     (hIint : ∀ t, 0 ≤ t → IntervalIntegrable I volume 0 t)
     (hJ : ∀ t, 0 ≤ t → J t = ∫ s in 0..t, I s)
     (hP : ∀ a, 0 ≤ a → 0 ≤ P a ∧ P a ≤ 1)
-    (hPmono : AntitoneOn P (Ici 0)) (hP₀ : P 0 = 1)
-    (hκmeas : AEStronglyMeasurable κ (volume.restrict (Ici 0)))
     (hκnonneg : ∀ᵐ a ∂volume.restrict (Ici 0), 0 ≤ κ a)
-    (hκbounded : eLpNormEssSup κ (volume.restrict (Ici 0)) < ⊤)
-    (hJ₀cont : ContinuousOn J₀ (Ici 0))
-    (hJ₀mono : MonotoneOn J₀ (Ici 0)) (hJ₀zero : J₀ 0 = 0)
+    (hJ₀mono : MonotoneOn J₀ (Ici 0))
     (hνint : ∀ y, 0 ≤ y →
       IntegrableOn (fun m => doseResponse (max (y - m) 0)) (Ici 0) ν)
     (hvolterraInt : ∀ t, 0 ≤ t → IntervalIntegrable

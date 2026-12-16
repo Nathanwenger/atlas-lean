@@ -37,11 +37,11 @@ sampled, `μ(D ∩ S ∩ {X = x}) / μ(S ∩ {X = x})`, equals `σ(α + log (π�
 Here `σ` is the logistic function `Real.sigmoid`.
 
 Source: Prentice and Pyke (1979). -/
-public theorem caseControl_logistic {Ω 𝒳 : Type*} [MeasurableSpace Ω] [Fintype 𝒳]
-    [MeasurableSpace 𝒳] [MeasurableSingletonClass 𝒳] {K : ℕ} (μ : Measure Ω)
-    [IsProbabilityMeasure μ] (X : Ω → 𝒳) (hX : Measurable X) (φ : 𝒳 → Fin K → ℝ)
-    (D S : Set Ω) (hD : MeasurableSet D) (hS : MeasurableSet S) (α : ℝ) (β : Fin K → ℝ)
-    (π₀ π₁ : ℝ) (hπ₀ : 0 < π₀) (hπ₀' : π₀ ≤ 1) (hπ₁ : 0 < π₁) (hπ₁' : π₁ ≤ 1)
+public theorem caseControl_logistic {Ω 𝒳 : Type*} [MeasurableSpace Ω]
+    {K : ℕ} (μ : Measure Ω)
+    [IsProbabilityMeasure μ] (X : Ω → 𝒳) (φ : 𝒳 → Fin K → ℝ)
+    (D S : Set Ω) (hD : MeasurableSet D) (α : ℝ) (β : Fin K → ℝ)
+    (π₀ π₁ : ℝ) (hπ₀ : 0 < π₀) (hπ₁ : 0 < π₁)
     (hlogit : ∀ x, μ.real (D ∩ X ⁻¹' {x}) = Real.sigmoid (α + β ⬝ᵥ φ x) * μ.real (X ⁻¹' {x}))
     (hcase : ∀ x, μ.real (S ∩ D ∩ X ⁻¹' {x}) = π₁ * μ.real (D ∩ X ⁻¹' {x}))
     (hcontrol : ∀ x, μ.real (S ∩ Dᶜ ∩ X ⁻¹' {x}) = π₀ * μ.real (Dᶜ ∩ X ⁻¹' {x}))

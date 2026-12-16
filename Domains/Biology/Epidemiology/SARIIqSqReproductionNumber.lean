@@ -143,10 +143,8 @@ pandemic in India", Chaos, Solitons & Fractals (2020), Section 2, system (1), an
 Section 2.1, Equation (3), https://doi.org/10.1016/j.chaos.2020.110049 (PMCID: PMC7321056). -/
 public theorem R0_eq_and_tendsto_perfect_tracing
     (βs ρs εs γa γi ξa ξi ξq : ℝ)
-    (hβs_pos : 0 < βs) (hβs_le_one : βs ≤ 1)
-    (hρs_nonneg : 0 ≤ ρs) (hρs_lt_one : ρs < 1)
-    (hεs : 0 ≤ εs) (hγa : 0 ≤ γa) (hγi : 0 ≤ γi)
-    (hξa : 0 ≤ ξa) (hξi : 0 ≤ ξi) (hξq : 0 < ξq)
+    (hβs_pos : 0 < βs) (hρs_lt_one : ρs < 1)
+    (hεs : 0 ≤ εs) (hγa : 0 ≤ γa) (hξq : 0 < ξq)
     (hA_exit : 0 < γa + ξa) (hI_exit : 0 < γi + ξi) :
     R0 (infectionMatrix βs ρs εs) (transferMatrix γa γi ξa ξi ξq) =
       βs * (1 - ρs) * εs * γa / ((γa + ξa) * (γi + ξi)) ∧
