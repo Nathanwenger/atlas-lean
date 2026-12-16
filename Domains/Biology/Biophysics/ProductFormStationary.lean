@@ -212,7 +212,7 @@ when it exceeds one, and one otherwise (including gcd zero for a species never c
 Suppose `θ s z` vanishes for `z < α s` and is positive for `α s ≤ z`, and the intensities are
 `κ r * ∏ s, ∏ j < src r s / α s, θ s (x s - j * α s)`. Natural subtraction extends the
 formula to unavailable reactants: negative arguments become zero, where `θ` vanishes.
-If the same positive rate constants `κ` admit a positive complex-balanced concentration `c`
+If the same rate constants `κ` admit a positive complex-balanced concentration `c`
 for the deterministic mass-action system, then `productWeight α θ c` is a stationary measure
 on all molecule-count states. Whenever these weights are summable, their total `Z` is positive,
 and division by `Z` gives a stationary probability distribution, expressed by nonnegativity,
@@ -232,7 +232,7 @@ public theorem productWeight_stationary_of_isComplexBalanced {S ρ : Type*}
     (hα : ∀ s, α s = max 1 (Finset.univ.gcd fun r => N.src r s))
     (θ : S → ℕ → ℝ) (hθzero : ∀ s z, z < α s → θ s z = 0)
     (hθpos : ∀ s z, α s ≤ z → 0 < θ s z)
-    (κ : ρ → ℝ) (hκ : ∀ r, 0 < κ r) (intensity : ρ → (S → ℕ) → ℝ)
+    (κ : ρ → ℝ) (intensity : ρ → (S → ℕ) → ℝ)
     (hIntensity : ∀ r x, intensity r x = κ r *
       ∏ s, ∏ j ∈ Finset.range (N.src r s / α s), θ s (x s - j * α s))
     (c : S → ℝ) (hc : ∀ s, 0 < c s) (hcb : N.IsComplexBalanced κ c) :
@@ -242,7 +242,6 @@ public theorem productWeight_stationary_of_isComplexBalanced {S ρ : Type*}
         0 < Z ∧ IsStationaryMeasure N intensity (fun x => productWeight α θ c x / Z) ∧
           HasSum (fun x => productWeight α θ c x / Z) 1) := by
   classical
-  have _ := hκ
   have hα1 : ∀ s, 1 ≤ α s := by
     intro s
     rw [hα s]

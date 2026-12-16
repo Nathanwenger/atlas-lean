@@ -108,7 +108,8 @@ private theorem totalOutflow_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [Finset.sum_congr rfl hfactor, ← Finset.mul_sum]
 
 /-- **Gravity model of commuting flows.** Let spatial units have resident populations `Nᵢ > 0`
-and pairwise distances `dᵢⱼ > 0` for `j ≠ i`, with `θ > 0`, `τf, τt ≥ 0` and `ρ > 0`. Then the
+and pairwise distances `dᵢⱼ > 0` for `j ≠ i`, with `θ > 0`, `τt ≥ 0`, and real `τf, ρ`. Then
+the
 gravity flows `Tᵢⱼ = θ Nᵢ^τf Nⱼ^τt / dᵢⱼ^ρ` satisfy: (1) the log-linear form
 `log Tᵢⱼ = log θ + τf log Nᵢ + τt log Nⱼ - ρ log dᵢⱼ` for `j ≠ i` (as background, not part of
 the statement: this lets the parameters be estimated by regression of log flows on log
@@ -123,7 +124,7 @@ Sources: Ajelli et al. (2010), Eq. (1); Balcan et al. (2009). -/
 public theorem gravityCommutingFlow {ι : Type*} [Fintype ι] [DecidableEq ι]
     (N : ι → ℝ) (d : ι → ι → ℝ) (θ τf τt ρ : ℝ)
     (hN : ∀ i, 0 < N i) (hd : ∀ i j, i ≠ j → 0 < d i j)
-    (hθ : 0 < θ) (hτf : 0 ≤ τf) (hτt : 0 ≤ τt) (hρ : 0 < ρ) :
+    (hθ : 0 < θ) (hτt : 0 ≤ τt) :
     (∀ i j, i ≠ j → Real.log (gravityFlow N d θ τf τt ρ i j)
       = Real.log θ + τf * Real.log (N i) + τt * Real.log (N j) - ρ * Real.log (d i j))
     ∧ (∀ i j, i ≠ j → destChoiceProb N d θ τf τt ρ i j
@@ -135,9 +136,6 @@ public theorem gravityCommutingFlow {ι : Type*} [Fintype ι] [DecidableEq ι]
     ∧ ((∀ i j, d i j = d j i) → (∃ a b, N a ≠ N b) →
         ((∀ i j, i ≠ j → gravityFlow N d θ τf τt ρ i j = gravityFlow N d θ τf τt ρ j i)
           ↔ τf = τt)) := by
-  have _ : 0 ≤ τf := hτf
-  have _ : 0 ≤ τt := hτt
-  have _ : 0 < ρ := hρ
   have hlog : ∀ i j, i ≠ j → Real.log (gravityFlow N d θ τf τt ρ i j)
       = Real.log θ + τf * Real.log (N i) + τt * Real.log (N j)
         - ρ * Real.log (d i j) := by

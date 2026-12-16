@@ -148,7 +148,7 @@ theorem hcb_test : testN.IsComplexBalanced testKappa testC := by
 theorem testStationary :
     IsStationaryMeasure testN testIntensity testWeight :=
   (productWeight_stationary_of_isComplexBalanced testN testAlpha hα_test
-    testTheta hθzero_test hθpos_test testKappa hκ_test testIntensity hIntensity_test
+    testTheta hθzero_test hθpos_test testKappa testIntensity hIntensity_test
     testC hc_test hcb_test).1
 
 /-- The birth-death weight at `x` is `1 ^ x () / (x ())!`. -/
@@ -184,7 +184,7 @@ theorem testNormalized :
       IsStationaryMeasure testN testIntensity (fun x => testWeight x / ∑' x, testWeight x) ∧
         HasSum (fun x => testWeight x / ∑' x, testWeight x) 1 :=
   (productWeight_stationary_of_isComplexBalanced testN testAlpha hα_test
-    testTheta hθzero_test hθpos_test testKappa hκ_test testIntensity hIntensity_test
+    testTheta hθzero_test hθpos_test testKappa testIntensity hIntensity_test
     testC hc_test hcb_test).2 testWeight_summable
 
 /-- The empty state has weight one. -/
@@ -347,7 +347,7 @@ theorem hcb_test2 : testN2.IsComplexBalanced testKappa2 testC2 := by
 theorem testStationary2 :
     IsStationaryMeasure testN2 testIntensity2 testWeight2 :=
   (productWeight_stationary_of_isComplexBalanced testN2 testAlpha2 hα_test2
-    testTheta2 hθzero_test2 hθpos_test2 testKappa2 hκ_test2 testIntensity2 hIntensity_test2
+    testTheta2 hθzero_test2 hθpos_test2 testKappa2 testIntensity2 hIntensity_test2
     testC2 hc_test2 hcb_test2).1
 
 /-- The odd state `(3, 1)` has weight one third: the `A` denominator floors `3 / 2`. -/

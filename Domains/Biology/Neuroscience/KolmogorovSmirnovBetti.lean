@@ -141,8 +141,8 @@ private theorem range_eq_values {V : Type*} [Fintype V] [DecidableEq V]
     exact ⟨t, levels_nonnegative w₁ w₂ hpositive₁ hpositive₂ t ht, rfl⟩
 
 /-- **Kolmogorov–Smirnov distance between Betti curves of two graph filtrations.** For two
-weightings `w₁`, `w₂` with pairwise distinct positive off-diagonal weights on the same finite
-nonempty vertex type, and `j ∈ {0, 1}`, the Kolmogorov–Smirnov distance `D_KS` between the
+weightings `w₁`, `w₂` with positive off-diagonal weights on the same finite
+nonempty vertex type, and any `j : ℕ`, the Kolmogorov–Smirnov distance `D_KS` between the
 degree-`j` Betti curves equals the maximum of the absolute Betti-number difference over the
 finite set `W` of `0` and all edge weights of both graphs, so the supremum is attained.
 
@@ -154,16 +154,13 @@ public theorem kolmogorov_smirnov_betti_distance {V : Type*}
     [Fintype V] [DecidableEq V] [Nonempty V] (w₁ w₂ : Sym2 V → ℝ)
     (hpositive₁ : ∀ e : Sym2 V, ¬e.IsDiag → 0 < w₁ e)
     (hpositive₂ : ∀ e : Sym2 V, ¬e.IsDiag → 0 < w₂ e)
-    (hdistinct₁ : Set.InjOn w₁ {e : Sym2 V | ¬e.IsDiag})
-    (hdistinct₂ : Set.InjOn w₂ {e : Sym2 V | ¬e.IsDiag})
-    (j : ℕ) (hj : j ≤ 1) :
+    (j : ℕ) :
     1 ≤ Fintype.card V ∧
     ksDistance w₁ w₂ j =
       (ksValues w₁ w₂ j).max' (Finset.image_nonempty.mpr ⟨0, by simp [ksLevels]⟩) ∧
     ∃ t ∈ ksLevels w₁ w₂, ksDistance w₁ w₂ j = ksDiff w₁ w₂ j t
     := by
   classical
-  have _ := And.intro hdistinct₁ (And.intro hdistinct₂ hj)
   have hne : (ksValues w₁ w₂ j).Nonempty :=
     Finset.image_nonempty.mpr ⟨0, by simp [ksLevels]⟩
   have hmax : ksDistance w₁ w₂ j = (ksValues w₁ w₂ j).max' hne := by
