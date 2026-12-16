@@ -469,14 +469,14 @@ Journal H 35 (2010), 201–237), Section 2.3, equations (72)–(78), with the bo
 in the numbering of the translation, arXiv:1003.2133v2; S. Goldstein, J. L. Lebowitz,
 R. Tumulka and N. Zanghì, *Long-time behavior of macroscopic quantum systems*, The European
 Physical Journal H 35 (2010), 173–200, equations (15)–(20). -/
-public theorem timeAverage_macroscopicDeviation_of_noResonances {D : ℕ} (hD : 0 < D)
-    (H : Matrix (Fin D) (Fin D) ℂ) (hH : H.IsHermitian)
+public theorem timeAverage_macroscopicDeviation_of_noResonances {D : ℕ} (_hD : 0 < D)
+    (H : Matrix (Fin D) (Fin D) ℂ)
     (φ : OrthonormalBasis (Fin D) ℂ (EuclideanSpace ℂ (Fin D))) (E : Fin D → ℝ)
     (hφ : ∀ α, H *ᵥ (φ α).ofLp = (E α : ℂ) • (φ α).ofLp)
     (hRes : ∀ α β α' β' : Fin D, E α - E β = E α' - E β' →
       (α = α' ∧ β = β') ∨ (α = β ∧ α' = β'))
     (P : Matrix (Fin D) (Fin D) ℂ) (hPidem : P * P = P) (hPherm : P.IsHermitian)
-    {d : ℕ} (hd : P.rank = d)
+    {d : ℕ}
     (ψ₀ : EuclideanSpace ℂ (Fin D)) (hψ₀ : Quantum.FiniteState.IsNormalized ψ₀) :
     let Pm : Fin D → Fin D → ℂ := fun α β => inner ℂ (φ α) (WithLp.toLp 2 (P *ᵥ (φ β).ofLp))
     let F : ℝ := (⨆ p : {p : Fin D × Fin D // p.1 ≠ p.2}, ‖Pm p.1.1 p.1.2‖ ^ 2) +
@@ -494,7 +494,6 @@ public theorem timeAverage_macroscopicDeviation_of_noResonances {D : ℕ} (hD : 
           ∑ α, ∑ β with β ≠ α, ‖c α‖ ^ 2 * ‖c β‖ ^ 2 * ‖Pm α β‖ ^ 2 ≤ F
     := by
   classical
-  have _ := And.intro hD (And.intro hH hd)
   dsimp only
   refine ⟨?_, ?_, ?_⟩
   · simpa only [WithLp.ofLp_toLp] using first_mean H φ E hφ hRes P hPidem hPherm ψ₀

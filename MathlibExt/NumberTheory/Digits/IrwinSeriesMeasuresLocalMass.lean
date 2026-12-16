@@ -631,7 +631,6 @@ Source: Jean-François Burnol,
 Lemma 2. -/
 public theorem irwinMeasure_open_local_mass
     (b d : ℕ) (hb : 1 < b) (hd : d < b) (x : ℝ) (l : ℕ)
-    (hx : x ∈ Set.Ico (0 : ℝ) 1) (hdepth : HasBaseDepth b x l)
     (X : List (Fin b)) (hXlen : X.length = l)
     (hXval : normalizedStringValue b X = x) (j : ℕ)
     (hj : j = X.count ⟨d, hd⟩) (l' : ℕ) (hll' : l ≤ l')
@@ -672,7 +671,7 @@ Source: Jean-François Burnol, *Measures for the
 Summation of Irwin Series*, INTEGERS 26 (2026), Article A11, Proposition 8. -/
 public theorem irwinMeasure_halfOpen_local_mass
     (b d : ℕ) (hb : 1 < b) (hd : d < b) (x : ℝ) (l : ℕ)
-    (hx : x ∈ Set.Ico (0 : ℝ) 1) (hdepth : HasBaseDepth b x l)
+    (hdepth : HasBaseDepth b x l)
     (X : List (Fin b)) (hXlen : X.length = l)
     (hXval : normalizedStringValue b X = x) (j : ℕ)
     (hj : j = X.count ⟨d, hd⟩) :
@@ -722,7 +721,7 @@ Source: Jean-François Burnol,
 Lemma 3. -/
 public theorem irwinMeasure_halfOpen_deeper_local_mass
     (b d : ℕ) (hb : 1 < b) (hd : d < b) (x : ℝ) (l : ℕ)
-    (hx : x ∈ Set.Ico (0 : ℝ) 1) (hdepth : HasBaseDepth b x l)
+    (hdepth : HasBaseDepth b x l)
     (X : List (Fin b)) (hXlen : X.length = l)
     (hXval : normalizedStringValue b X = x) (j : ℕ)
     (hj : j = X.count ⟨d, hd⟩) (l' : ℕ) (hll' : l ≤ l')
@@ -736,7 +735,7 @@ public theorem irwinMeasure_halfOpen_deeper_local_mass
           (affineScaleSet b l' x U)).toReal := by
   rcases hll'.eq_or_lt with heq | hlt
   · subst l'
-    simpa using (irwinMeasure_halfOpen_local_mass b d hb hd x l hx hdepth X hXlen hXval j hj).2
+    simpa using (irwinMeasure_halfOpen_local_mass b d hb hd x l hdepth X hXlen hXval j hj).2
       k (by split_ifs at hk <;> omega) U hU
   let A := X ++ List.replicate (l' - l) (⟨0, Nat.zero_lt_of_lt hb⟩ : Fin b)
   obtain ⟨hAlen, hAval, hj'⟩ :=
