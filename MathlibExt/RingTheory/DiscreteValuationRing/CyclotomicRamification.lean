@@ -89,9 +89,9 @@ theorem no_prim_root_in_unramified_ext_of_prime_spans_maximal_ideal
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     (p : ℕ) [hp : Fact (Nat.Prime p)]
     [CharP (IsLocalRing.ResidueField A) p]
-    (L : Type*) [Field L] [Algebra K L]
+    (L : Type*) [Field L]
     (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Algebra A B] [Algebra B L] [Algebra A L] [IsFractionRing B L]
+    [Algebra A B] [Algebra B L] [IsFractionRing B L]
     (habsunram : Ideal.span {(↑p : A)} = IsLocalRing.maximalIdeal A)
     (he : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
       (IsLocalRing.maximalIdeal B) = 1)
@@ -202,9 +202,9 @@ theorem no_prim_pth_root_in_unramified_ext_of_prime_spans_maximal_ideal
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     (p : ℕ) [hp : Fact (Nat.Prime p)]
     [CharP (IsLocalRing.ResidueField A) p]
-    (L : Type*) [Field L] [Algebra K L]
+    (L : Type*) [Field L]
     (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Algebra A B] [Algebra B L] [Algebra A L] [IsFractionRing B L]
+    [Algebra A B] [Algebra B L] [IsFractionRing B L]
     (habsunram : Ideal.span {(↑p : A)} = IsLocalRing.maximalIdeal A)
     (he : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
       (IsLocalRing.maximalIdeal B) = 1)
@@ -229,7 +229,7 @@ theorem unramified_pth_root_in_base_of_prime_spans_maximal_ideal
     [CharP (IsLocalRing.ResidueField A) p]
     (L : Type*) [Field L] [Algebra K L]
     (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Algebra A B] [Algebra B L] [Algebra A L] [IsFractionRing B L]
+    [Algebra A B] [Algebra B L] [IsFractionRing B L]
     (habsunram : Ideal.span {(↑p : A)} = IsLocalRing.maximalIdeal A)
     (he : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
       (IsLocalRing.maximalIdeal B) = 1)
@@ -267,7 +267,7 @@ theorem dvr_pth_root_ramified_of_prime_spans_maximal_ideal
     (L : Type*) [Field L] [Algebra K L]
     [IsCyclotomicExtension {m} K L]
     (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Algebra A B] [Algebra B L] [Algebra A L] [IsFractionRing B L]
+    [Algebra A B] [Algebra B L] [IsFractionRing B L]
     (habsunram : Ideal.span {(↑p : A)} = IsLocalRing.maximalIdeal A) :
     Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
       (IsLocalRing.maximalIdeal B) ≠ 1 := by
