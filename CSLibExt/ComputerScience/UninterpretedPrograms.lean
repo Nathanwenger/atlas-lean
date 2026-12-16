@@ -260,13 +260,14 @@ coherence restriction.
 Verification reduces to the false postcondition: append a test for the negated postcondition;
 the original program is correct exactly when the resulting program has no complete execution
 feasible in any data model. Nonempty universes are the standard first-order model convention;
-no nonemptiness assumption on the finite variable type is needed, since a postcondition itself
+no finiteness or nonemptiness assumption on the variable type is needed, since a postcondition
+itself
 contains a variable. All definitions and the statement are universe-polymorphic.
 
 Source: Umang Mathur, P. Madhusudan and Mahesh Viswanathan, *Decidable verification of
 uninterpreted programs*, Proc. ACM Program. Lang. 3 (POPL), 2019,
 https://doi.org/10.1145/3290359; arXiv:1811.00192v4, §§2–3. -/
-public theorem verificationProblem_falsePostcondition {V : Type v} [Fintype V]
+public theorem verificationProblem_falsePostcondition {V : Type v}
     (S : Signature.{u, v} V) (s : Program S) (φ : Postcondition V) :
     Correct.{u, v, w} S s φ ↔ NoFeasibleExecution.{u, v, w} S (violationProgram S s φ)
     := by

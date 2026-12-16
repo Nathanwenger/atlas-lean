@@ -26,7 +26,7 @@ nodes `p, q`, `p = q` included, there is a path of positive length from `p` to `
 
 ## Main result
 
-* `contactNetwork_irreducibility`: for nonnegative `L` and `M` with `n ≥ 1`, `𝓜` is irreducible
+* `contactNetwork_irreducibility`: for nonnegative `L` and `M`, `𝓜` is irreducible
   iff `L M` and `M L` are irreducible and `L v`, `M v` are entrywise positive for some entrywise
   positive `v`; that condition holds for some such `v` iff for every such `v`, iff no row of `L`
   or of `M` vanishes; when `𝓜` is irreducible, `ρ(𝓜)² = ρ(L M) = ρ(M L)` and `L M` and `M L`
@@ -182,7 +182,7 @@ vector-borne diseases*, arXiv:1409.1470 (2014), Section 2.3: the contact network
 items 1 and 3 and the equivalence of some and every `v` in item 2 are Proposition 2.1, and the
 claims of item 4 that `C` and `[[0, Dᵀ], [D, 0]]` are irreducible and `D` and `[[0, C], [C, 0]]`
 are not are Remark 2.3; published in J. Math. Anal. Appl. 441 (2016) 723–743. -/
-theorem contactNetwork_irreducibility [Nonempty ι] {L M : Matrix ι ι ℝ}
+theorem contactNetwork_irreducibility {L M : Matrix ι ι ℝ}
     (hL : ∀ i j, 0 ≤ L i j) (hM : ∀ i j, 0 ≤ M i j) :
     ((fromBlocks 0 L M 0).IsIrreducible ↔
         ((L * M).IsIrreducible ∧ (M * L).IsIrreducible) ∧

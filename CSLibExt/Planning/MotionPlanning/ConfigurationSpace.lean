@@ -145,9 +145,9 @@ theorem mem_cObs_planarPlacement (V : Type*) [NormedAddCommGroup V]
   · rintro ⟨a, ha, hy⟩
     exact ⟨_, ⟨a, ha, rfl⟩, hy⟩
 
-/-- The planar configuration space `V × Real.Angle` is path-connected. -/
+/-- The configuration space `V × Real.Angle` of a real inner-product space is path-connected. -/
 theorem pathConnectedSpace_planar (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [Fact (Module.finrank ℝ V = 2)] :
+    [InnerProductSpace ℝ V] :
     PathConnectedSpace (V × Real.Angle) :=
   @Prod.instPathConnectedSpace V Real.Angle inferInstance inferInstance
     IsTopologicalAddGroup.pathConnectedSpace inferInstance
