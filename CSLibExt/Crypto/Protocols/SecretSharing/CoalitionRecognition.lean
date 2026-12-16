@@ -38,7 +38,7 @@ open scoped ENNReal
 
 open scoped Classical in
 /-- **Recognizing authorized coalitions with a secret-sharing scheme.** Let `scheme` have a
-monotone authorization predicate on finitely many parties, correctness for every secret and
+monotone authorization predicate on finite coalitions of parties, correctness for every secret and
 randomness seed on authorized coalitions, and identical view laws for all secrets on unauthorized
 coalitions. The test samples a secret uniformly from the finite nonempty type `Secret`, samples
 its restricted shares using the scheme's fixed randomness law, and accepts exactly when the
@@ -54,7 +54,7 @@ including the empty one:
 Source: Dan Boneh and Victor Shoup, *A Graduate Course in Applied Cryptography*, Version 0.6,
 §22.5, recognition argument immediately after Definition 22.20 (p. 976). -/
 theorem coalition_recognition {Secret Randomness Party Share : Type*}
-    [Finite Party] [Fintype Secret] [Nonempty Secret]
+    [Fintype Secret] [Nonempty Secret]
     (scheme : Scheme Secret Randomness Party Share) (s : Finset Party) :
     let test (guess : (s → Share) → Secret) :=
       (uniformOfFintype Secret).bind fun z =>
