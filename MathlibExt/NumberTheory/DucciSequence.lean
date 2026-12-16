@@ -100,7 +100,7 @@ Source: Mark L. Lewis and Shannon M. Tefft, "The Maximum
 Length for Ducci Sequences on `ℤ_m^n` when `n` is Even",
 Lemma 2. -/
 theorem choose_prime_pow_sub_mod (p k j : ℕ)
-    (hp : p.Prime) (hpo : p ≠ 2) (hk : 2 ≤ k)
+    (hp : p.Prime) (hk : 2 ≤ k)
     (hj : j ≤ p ^ k - p ^ (k - 1)) :
     ((Nat.choose (p ^ k - p ^ (k - 1)) j : ℤ) : ZMod p) =
       if j % p ^ (k - 1) = 0 then (-1) ^ (j / p ^ (k - 1))

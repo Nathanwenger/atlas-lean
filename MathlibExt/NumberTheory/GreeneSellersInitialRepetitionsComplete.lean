@@ -2360,11 +2360,9 @@ quadratic nonresidues modulo $p$.
 Source: John Greene and James A. Sellers, *Extending Recent Parity Results of Nyirenda and
 Mugwangwavari for Partitions with Initial Repetitions*, INTEGERS 25 (2025), Article A32,
 Theorem 4 (`integers-2025-A32-thm-4`). -/
-public theorem initialRepetitionsC2_prime_mul_add_even (p r n : ℕ) (hp : p.Prime)
-    (hp5 : 5 ≤ p) (hr : r ∈ Finset.Icc 1 (p - 1))
+public theorem initialRepetitionsC2_prime_mul_add_even (p r n : ℕ)
     (h16 : ¬ IsSquare ((16 * r + 1 : ℕ) : ZMod p)) (h8 : ¬ IsSquare ((8 * r + 1 : ℕ) : ZMod p)) :
     Even (initialRepetitionsC2 (p * n + r)) := by
-  have _ : p.Prime ∧ 5 ≤ p ∧ r ∈ Finset.Icc 1 (p - 1) := ⟨hp, hp5, hr⟩
   let N := p * n + r
   have hno_tri : ¬ ∃ t : ℕ, t * (t + 1) / 2 = N := by
     rintro ⟨t, ht⟩
@@ -2424,7 +2422,7 @@ Mugwangwavari for Partitions with Initial Repetitions*, INTEGERS 25 (2025), Arti
 Theorem 3 (`integers-2025-A32-thm-3`). -/
 public theorem initialRepetitionsC2_five_mul_add_two_even (n : ℕ) :
     Even (initialRepetitionsC2 (5 * n + 2)) :=
-  initialRepetitionsC2_prime_mul_add_even 5 2 n (by decide) le_rfl (by decide)
+  initialRepetitionsC2_prime_mul_add_even 5 2 n
     (by decide) (by decide)
 
 /-! ### Stage 3A: Jacobi triple product, pentagonal theorem, and Watson's quintuple product -/
