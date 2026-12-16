@@ -28,8 +28,7 @@ $k = 1$, $2$ divides both $F_0(3, 2) = 4$ and $F_1(3, 2) = 10$.
 
 Source: Klaška, *Several Notes on Jakóbczyk's Hypothesis on Fermat Numbers*,
 INTEGERS 26 (2026), Article A77, Theorem 7 (`integers-2026-A77-thm-7`). -/
-public theorem dvd_pow_pow_add_one_shift {a b D n : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
-    (hD : 2 ≤ D) (h : D ∣ a ^ b ^ n + 1) :
+public theorem dvd_pow_pow_add_one_shift {a b D n : ℕ} (h : D ∣ a ^ b ^ n + 1) :
     (Odd b → ∀ k, 1 ≤ k → D ∣ a ^ b ^ (n + k) + 1) ∧
       (Even b → 3 ≤ D → ∀ k, 1 ≤ k → ¬ D ∣ a ^ b ^ (n + k) + 1) := by
   have hz : (a : ZMod D) ^ b ^ n = -1 := by

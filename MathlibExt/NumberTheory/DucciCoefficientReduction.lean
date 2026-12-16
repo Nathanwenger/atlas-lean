@@ -39,7 +39,7 @@ Source: Mark L. Lewis and Shannon M. Tefft, "The Maximum
 Length for Ducci Sequences on `ℤ_m^n` when `n` is Even",
 Lemma 4. -/
 theorem ducciCoeff_reduce_mod (p k n1 c b : ℕ)
-    (hp : p.Prime) (hn1 : 2 ≤ n1) (hc : 1 ≤ c) (hb : b < n1) :
+    (hp : p.Prime) :
     ((ducciCoeff (p ^ k * n1) (c * p ^ k) (b * p ^ k + 1) : ℤ) :
       ZMod p) =
       ((ducciCoeff n1 c (b + 1) : ℤ) : ZMod p) := by

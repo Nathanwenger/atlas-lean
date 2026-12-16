@@ -72,8 +72,8 @@ complementary Beatty sequences.
 
 Source: Geremias Polanco, *Decomposition of Beatty and Complementary Sequences*,
 INTEGERS 25 (2025), Article A104, Theorem 5, identity (8) (`integers-2025-A104-thm-5`). -/
-public theorem beatty_floor_inv_sub_eq_floor_sub_two {α β : ℝ} (hirr : Irrational α)
-    (hα1 : 1 < α) (hα2 : α < 2) (hαβ : α⁻¹ + β⁻¹ = 1) {n : ℤ} (hn : 0 < n) :
+public theorem beatty_floor_inv_sub_eq_floor_sub_two {α β : ℝ}
+    (hα1 : 1 < α) (hαβ : α⁻¹ + β⁻¹ = 1) {n : ℤ} :
     ⌊α⁻¹ * (beattySeq β n : ℝ)⌋ - ⌊α⁻¹ * ((beattySeq α n + 1 : ℤ) : ℝ)⌋ =
       beattySeq (β - 2) n := by
   have hc := Real.holderConjugate_iff.mpr ⟨hα1, hαβ⟩
