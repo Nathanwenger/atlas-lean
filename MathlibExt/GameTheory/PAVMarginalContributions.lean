@@ -229,7 +229,7 @@ arXiv:1407.8269v4, pp. 10–11); M. Lackner and P. Skowron, *Multi-Winner Voting
 Preferences*, SpringerBriefs in Intelligent Systems (2023), Section 4.2, proof of Theorem 4.3
 (the addition formula), arXiv:2007.01795v5, p. 61. -/
 public theorem pavScore_marginal_contributions {V C : Type*} [Fintype V]
-    [Fintype C] [DecidableEq C] (A : V → Finset C) (W : Finset C) :
+    [DecidableEq C] (A : V → Finset C) (W : Finset C) :
     (∑ w ∈ W, (pavScore A W - pavScore A (W.erase w))) =
         ((Finset.univ.filter fun i => (A i ∩ W).Nonempty).card : ℚ) ∧
       (Finset.univ.filter fun i => (A i ∩ W).Nonempty).card ≤ Fintype.card V ∧
