@@ -198,7 +198,7 @@ private theorem antiperiod_sum (t m : ℕ) (hm : Even m) (w : ℕ → ℤ)
   simpa only [ha, ← two_mul] using hsum a
 
 private theorem sum_odd_of_even_p (params : LucasSequenceParams)
-    (hnd : IsNondegenerateLucasPair params.p params.q) (hp : params.p = -params.q - 1)
+    (hp : params.p = -params.q - 1)
     (he : Even params.p) (n : ℕ) (hn : 0 < n)
     (hs : (n : ℤ) ∣ ∑ i ∈ Finset.Icc 1 n, lucasU params i) : Odd n := by
   have hp₂ := Int.even_iff.mp he
@@ -206,10 +206,10 @@ private theorem sum_odd_of_even_p (params : LucasSequenceParams)
   rcases hp₄ with hzero | htwo
   · have hpmod : params.p ≡ 0 [ZMOD 4] := by change params.p % 4 = 0 % 4; omega
     have hqmod : -params.q ≡ 1 [ZMOD 4] := by change (-params.q) % 4 = 1 % 4; omega
-    exact (lucasU_sum_not_dvd_of_p_zero_mod_four params hnd hpmod hqmod).2.2 n hn hs
+    exact (lucasU_sum_not_dvd_of_p_zero_mod_four params hpmod hqmod).2.2 n hn hs
   · have hpmod : params.p ≡ 2 [ZMOD 4] := by change params.p % 4 = 2 % 4; omega
     have hqmod : -params.q ≡ -1 [ZMOD 4] := by change (-params.q) % 4 = -1 % 4; omega
-    exact (lucasU_sum_not_dvd_of_p_two_mod_four params hnd hpmod hqmod).2.2 n hn hs
+    exact (lucasU_sum_not_dvd_of_p_two_mod_four params hpmod hqmod).2.2 n hn hs
 
 /-- **Period and average sets when $P = -Q - 1$.** Let $P$ and $Q \ne 0$ be integers forming a
 nondegenerate Lucas pair with $P = -Q - 1$, so that the roots of $x^2 - Px + Q$ are $-Q$ and $-1$,
@@ -253,7 +253,7 @@ public theorem lucasAverageSet_of_p_eq_neg_q_sub_one (params : LucasSequencePara
     intro hs
     have hnEven := (hperiod n hn hmem.2.1).trans_dvd hmem.2.2
     exact (Nat.not_even_iff_odd.mpr
-      (sum_odd_of_even_p params hnd hp he n hmem.1 hs)) hnEven
+      (sum_odd_of_even_p params hp he n hmem.1 hs)) hnEven
   have hone : 1 ∈ lucasPeriodSet params := by
     refine ⟨by decide, isCoprime_one_left, ?_⟩
     exact (lucasUPeriod_dvd_iff params 1 1).mpr ⟨one_dvd _, one_dvd _⟩
