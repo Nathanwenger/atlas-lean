@@ -1,8 +1,7 @@
 # Case-control sampling shifts only the logistic intercept
 
 **Case-control sampling shifts only the logistic intercept** (Prentice and Pyke 1979). Let
-`μ` be a probability measure on `Ω`, let `X : Ω → 𝒳` be a measurable covariate with values in
-a finite type with measurable singletons and features `φ : 𝒳 → ℝ^K`, and let `D` (diseased)
+`μ` be a probability measure on `Ω`, let `X : Ω → 𝒳` be a covariate with features `φ : 𝒳 → ℝ^K`, and let `D` (diseased)
 and `S` (sampled) be measurable events. Assume:
 * the logistic incidence model: `μ(D ∩ {X = x}) = σ(α + β ⬝ φ(x)) μ({X = x})` for every
   `x`;
