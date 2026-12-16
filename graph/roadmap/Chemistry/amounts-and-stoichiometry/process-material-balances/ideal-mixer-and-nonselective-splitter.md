@@ -1,7 +1,7 @@
 # Ideal mixer and nonselective splitter
 
-Let a steady process unit have finite sets of species, inlet streams, and outlet streams. Each stream carries species flows
-in $\mathbb{R}^S_{\ge 0}$, where $S$ is the species set. A stream with positive total flow has composition equal to its flow
+Let a steady process unit have finite sets of species, inlet streams, and outlet streams. Each mixer inlet stream carries species flows
+in $\mathbb{R}^S_{\ge 0}$ (and a splitter feed carries species flows in $\mathbb{R}^S$), where $S$ is the species set. A stream with positive total flow has composition equal to its flow
 vector divided by its total.
 
 - **Mixer.** The outlet flow vector of a mixer is the sum of its inlet flow vectors. If the outlet total is positive, its

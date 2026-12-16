@@ -2,7 +2,7 @@
 
 In a symmetric two-high-threshold model, an item is either recognized as old or new, or its status is unknown and the observer guesses. The model separates the chance of detection from a tendency to answer “old.”
 
-Let $D\in[0,1]$ be the probability of correctly detecting an item's status, assumed the same for studied and unstudied items. Detection produces the correct answer without guessing. If detection fails, let $g\in[0,1]$ be the probability of answering “old,” independent of the true status. Let $H$ be the probability of answering “old” to a studied item and $F$ that of answering “old” to a new item. Conditioning on detection gives
+Let $D\in[0,1]$ be the probability of correctly detecting an item's status, assumed the same for studied and unstudied items. Detection produces the correct answer without guessing. If detection fails, let $g \in \mathbb{R}$ be the guessing parameter of answering “old,” independent of the true status. Let $H$ be the probability of answering “old” to a studied item and $F$ that of answering “old” to a new item. Conditioning on detection gives
 
 $$
 H=D+(1-D)g,\qquad F=(1-D)g.
