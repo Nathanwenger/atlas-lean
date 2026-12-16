@@ -1,8 +1,8 @@
 # Regular forms are quasi-regular
 
-Let $X$ be a metrizable, locally compact, second-countable topological space with its Borel
-$\sigma$-algebra, and $m$ a measure on $X$ that is finite on compact sets (a Radon measure). Every
-[regular](is-regular.md) [Dirichlet form](is-dirichlet-form.md) on $L^2(X; m)$ is
+Let $X$ be a metrizable, locally compact, second-countable measurable topological space,
+and $m$ a measure on $X$. Every
+[regular](is-regular.md) [symmetric form](is-dirichlet-form.md) on $L^2(X; m)$ is
 [quasi-regular](is-quasi-regular.md). Röckner and Schmuland state this (Proposition 0.9) for regular
 semi-Dirichlet forms, citing Ma and Röckner, Chapter IV, Example 4a. Metrizability cannot be
 dropped: Röckner and Schmuland (Remark 0.10 and Section 5(a)) give a regular Dirichlet form on a
