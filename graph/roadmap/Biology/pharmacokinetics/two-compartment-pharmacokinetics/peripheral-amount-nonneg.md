@@ -1,6 +1,6 @@
 # Without return flow the peripheral amount after a bolus is nonnegative
 
-For rates `k10 ≥ 0`, `k12 ≥ 0` and `k21 ≥ 0`, a dose `D ≥ 0` and a time `a ≥ 0`, the Duhamel
+For real rates `k10`, `k21` and `k12 ≥ 0`, a dose `D ≥ 0` and a time `a ≥ 0`, the Duhamel
 integral `∫₀ᵃ exp (-k21 * (a - s)) * (k12 * (D * exp (-(k10 + k12) * s))) ds` is nonnegative: the
 mass transferred in is nonnegative and decays without sign change.
 

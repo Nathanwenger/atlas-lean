@@ -1,6 +1,6 @@
 # Decay between events
 
-For a dosing interval `τ > 0`, real `D` and `k`, a time `t ≥ 0` and a natural number `n` with
+For real `τ`, `D`, `k`, `t` and a natural number `n` with
 `⌊t / τ⌋₊ = n`, that is `t` in the window `[n * τ, (n + 1) * τ)`, the amount
 `A(t) = ∑_{i=0}^{⌊t / τ⌋₊} D * exp (-k * (t - i * τ))` of the fixed-spacing schedule is the
 [amount just after dose](post-dose-amount.md) `n`,
