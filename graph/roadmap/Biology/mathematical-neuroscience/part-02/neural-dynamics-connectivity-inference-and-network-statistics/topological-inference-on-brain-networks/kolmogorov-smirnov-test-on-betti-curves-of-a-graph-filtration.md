@@ -1,6 +1,6 @@
 # Kolmogorov–Smirnov distance between Betti curves of two graph filtrations
 
-Let $\mathcal X^1=(V,w^1)$ and $\mathcal X^2=(V,w^2)$ be weighted complete graphs on the same set $V$ of $p\ge1$ nodes, each with pairwise distinct positive weights, and let $\mathcal X^1_\epsilon$ and $\mathcal X^2_\epsilon$ be their binary networks, as in the [graph filtration](graph-filtration-of-a-weighted-complete-graph.md). For $j\in\{0,1\}$, the **Kolmogorov–Smirnov distance** between their $\beta_j$ curves is
+Let $\mathcal X^1=(V,w^1)$ and $\mathcal X^2=(V,w^2)$ be weighted complete graphs on the same set $V$ of $p\ge1$ nodes, each with positive weights, and let $\mathcal X^1_\epsilon$ and $\mathcal X^2_\epsilon$ be their binary networks, as in the [graph filtration](graph-filtration-of-a-weighted-complete-graph.md). For $j\in\mathbb{N}$, the **Kolmogorov–Smirnov distance** between their $\beta_j$ curves is
 
 $$
 D_{KS}(\mathcal X^1,\mathcal X^2)=\sup_{\epsilon\ge0}\bigl|\beta_j(\mathcal X^1_\epsilon)-\beta_j(\mathcal X^2_\epsilon)\bigr| .

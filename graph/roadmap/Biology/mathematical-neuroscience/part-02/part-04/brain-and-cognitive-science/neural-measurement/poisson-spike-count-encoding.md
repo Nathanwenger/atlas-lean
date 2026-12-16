@@ -1,7 +1,7 @@
 # Poisson spike-count encoding
 
-For finitely many bins or recording channels, let `Δ i > 0`
-be the exposure in seconds and `r s i > 0` the average rate under stimulus `s`. Under the response
+For finitely many bins or recording channels, let `Δ i ≥ 0`
+be the exposure in seconds and `r s i ≥ 0` the average rate under stimulus `s`. Under the response
 law `P s`, assume the natural-number counts `N s i` are independent and have Poisson laws with
 means `Δ i * r s i`. Then the probability of every count vector `n` is
 `∏ i, poissonLik (Δ i * r s i) (n i)`, where `poissonLik m n = exp (-m) * m ^ n / n!`.
