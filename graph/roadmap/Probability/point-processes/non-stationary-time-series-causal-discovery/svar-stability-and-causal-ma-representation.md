@@ -16,7 +16,7 @@ $$
 
 (equivalently, every eigenvalue of the $dp \times dp$ companion matrix has modulus strictly less than $1$). Then:
 
-1. By [Stability and causal moving-average representation of MVAR(p)](../../../InformationTheory/signal-processing/multivariate-connectivity-and-spectral-granger/mvar-causality-and-companion-stability.md), applied to the reduced-form recursion $X_t = \sum_{\ell=1}^p \Phi_\ell X_{t-\ell} + u_t$ with white noise $u_t = (I_d - B_0)^{-1} \varepsilon_t$, the coefficients of $\Phi(z)^{-1} = \sum_{k=0}^\infty \tilde{\Psi}_k z^k$ satisfy $\tilde{\Psi}_0 = I_d$, $\sum_{k=0}^\infty \|\tilde{\Psi}_k\| < \infty$, and $\tilde{\Psi}_k = \sum_{\ell=1}^{\min(k, p)} \Phi_\ell \tilde{\Psi}_{k-\ell}$.
+1. By [Stability and causal moving-average representation of MVAR(p)](../../../InformationTheory/signal-processing/multivariate-connectivity-and-spectral-granger/mvar-causality-and-companion-stability.md), applied to the reduced-form recursion $X_t = \sum_{\ell=1}^p \Phi_\ell X_{t-\ell} + u_t$ with white noise $u_t = (I_d - B_0)^{-1} \varepsilon_t$, the coefficients of $\Phi(z)^{-1} = \sum_{k=0}^\infty \tilde{\Psi}_k z^k$ satisfy $\tilde{\Psi}_0 = I_d$, $\sum_{k=0}^\infty \|\tilde{\Psi}_k\| < \infty$, and $\tilde{\Psi}_k = \sum_{\ell=1}^{\min(k, p)} \Phi_\ell \tilde{\Psi}_{k-\ell}$ for $k \ge 1$.
 2. Setting the structural impulse-response matrices $\Psi_k = \tilde{\Psi}_k (I_d - B_0)^{-1}$, the series
 
 $$

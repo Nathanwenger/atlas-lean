@@ -28,4 +28,4 @@ $$
 
 ## Sources
 
-- J. Runge, P. Nowack, M. Kretschmer, S. Flaxman, and D. Sejdinovic, *Detecting and quantifying causal associations in large nonlinear time series datasets*, Science Advances 5 (2019), eaau4996, [DOI:10.1126/sciadv.aau4996](https://doi.org/10.1126/sciadv.aau4996), Section 2.2 and Supplementary Material Section S3.2 (Theorem 1 and Lemma 2).
+- J. Runge, P. Nowack, M. Kretschmer, S. Flaxman, and D. Sejdinovic, *Detecting and quantifying causal associations in large nonlinear time series datasets*, Science Advances 5 (2019), eaau4996, [DOI:10.1126/sciadv.aau4996](https://doi.org/10.1126/sciadv.aau4996) ([PMC6881151](https://pmc.ncbi.nlm.nih.gov/articles/PMC6881151/)), Section 2.2 and Supplementary Material Section S3.2 (Theorem 1 and Lemma 2).

@@ -35,4 +35,4 @@ $$
 
 ## Sources
 
-- J. Peters, P. Bühlmann, and N. Meinshausen, *Causal inference by using invariant prediction: identification and confidence intervals*, Journal of the Royal Statistical Society Series B 78 (2016), 947–1012, [DOI:10.1111/rssb.12167](https://doi.org/10.1111/rssb.12167), Section 2 (Eq. 6 and Theorem 1) and Section 4.3 (Theorem 2).
+- J. Peters, P. Bühlmann, and N. Meinshausen, *Causal inference by using invariant prediction: identification and confidence intervals*, Journal of the Royal Statistical Society Series B 78 (2016), 947–1012, [DOI:10.1111/rssb.12167](https://doi.org/10.1111/rssb.12167) ([arXiv:1501.01332](https://arxiv.org/abs/1501.01332)), Section 2 (Eq. 6 and Theorem 1) and Section 4.3 (Theorem 2).

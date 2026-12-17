@@ -12,14 +12,14 @@ where $B_0 \in \mathbb{R}^{d \times d}$ is permutable to strictly lower-triangul
 
 Then the joint observational distribution of $(X_t)_{t \in \mathbb{Z}}$ uniquely identifies $(B_0, B_1, \dots, B_p)$ via a two-step algebraic reduction:
 
-1. **Reduced-form identification.** Because $\operatorname{Cov}(u_t) = (I_d - B_0)^{-1} \Sigma_\varepsilon (I_d - B_0)^{-\top} \succ 0$ and the process is stable, the Yule–Walker linear projection equations uniquely identify $\Phi_1, \dots, \Phi_p$ and recover the reduced-form innovations $u_t = X_t - \sum_{\ell=1}^p \Phi_\ell X_{t-\ell}$ almost surely.
+1. **Reduced-form identification.** The reduced-form autoregressive matrices $\Phi_\ell = (I_d - B_0)^{-1} B_\ell$ are identified by the least-squares regression of $X_t$ on $X_{t-1}, \dots, X_{t-p}$, which is consistent even if the reduced-form innovation vector is non-Gaussian and its components are not independent, or not even uncorrelated; the residuals are $u_t = X_t - \sum_{\ell=1}^p \Phi_\ell X_{t-\ell} = (I_d - B_0)^{-1} \varepsilon_t$ (Hyvärinen et al. 2010, Sections 4.2 and 5.1.2).
 2. **Instantaneous and lagged structural identification.** The reduced-form innovations satisfy the contemporaneous linear non-Gaussian acyclic model
 
 $$
 u_t = B_0 u_t + \varepsilon_t \iff (I_d - B_0) u_t = \varepsilon_t.
 $$
 
-Because $B_0$ is acyclic and all $d$ components of $\varepsilon_t$ are mutually independent and non-Gaussian, multivariate ICA identifiability (Eriksson and Koivunen 2004, Theorem 1; Comon 1994, Theorem 11) together with unique zero-free diagonal permutation and unit-diagonal row normalization (Shimizu et al. 2006, Section 3) uniquely identifies $B_0$, and consequently recovers every lagged structural matrix via
+Because $B_0$ is acyclic and all $d$ components of $\varepsilon_t$ are mutually independent and non-Gaussian, multivariate ICA identifiability (Eriksson and Koivunen 2004, Theorem 1; Comon 1994, Theorem 11) together with unique zero-free diagonal permutation and unit-diagonal row normalization (Shimizu et al. 2006, Section 3 and Appendix A, Lemma 1) uniquely identifies $B_0$, and consequently recovers every lagged structural matrix via
 
 $$
 B_\ell = (I_d - B_0) \Phi_\ell \qquad \text{for all } \ell \in \{1, \dots, p\}.
@@ -40,11 +40,11 @@ $$
 
 ## Expansion
 
-A good expansion states the intermediate results as Hyvärinen et al. (2010, Sections 2.2 and 4), Eriksson and Koivunen (2004, Theorem 1), Comon (1994, Section 2, Theorem 11), and Shimizu et al. (2006, Section 3 and Appendix A, Lemma 1) state them, with locators: reduced-form Yule–Walker identification of $(\Phi_1, \dots, \Phi_p)$ and $u_t$, ICA uniqueness for the contemporaneous mixing matrix $(I_d - B_0)^{-1}$, and acyclic unit-diagonal normalization fixing $B_0$ and $B_\ell = (I_d - B_0) \Phi_\ell$. It states no claim that the cited sources do not state.
+A good expansion states the intermediate results as Hyvärinen et al. (2010, Sections 2.2, 4 and 5.1), Eriksson and Koivunen (2004, Theorem 1), Comon (1994, Section 2, Theorem 11), and Shimizu et al. (2006, Section 3 and Appendix A, Lemma 1) state them, with locators: reduced-form least-squares identification of $(\Phi_1, \dots, \Phi_p)$ and $u_t$, ICA uniqueness for the contemporaneous mixing matrix $(I_d - B_0)^{-1}$, and acyclic unit-diagonal normalization fixing $B_0$ and $B_\ell = (I_d - B_0) \Phi_\ell$. It states no claim that the cited sources do not state.
 
 ## Sources
 
-- A. Hyvärinen, K. Zhang, S. Shimizu, and P. O. Hoyer, *Estimation of a structural vector autoregression model using non-Gaussianity*, Journal of Machine Learning Research 11 (2010), 1709–1731, [JMLR](https://jmlr.org/papers/v11/hyvarinen10a.html), Section 2.2 and Section 4.
-- S. Shimizu, P. O. Hoyer, A. Hyvärinen, and A. Kerminen, *A linear non-Gaussian acyclic model for causal discovery*, Journal of Machine Learning Research 7 (2006), 2003–2030, [JMLR](https://jmlr.org/papers/v7/shimizu06a.html), Section 3.
+- A. Hyvärinen, K. Zhang, S. Shimizu, and P. O. Hoyer, *Estimation of a structural vector autoregression model using non-Gaussianity*, Journal of Machine Learning Research 11 (2010), 1709–1731, [JMLR](https://jmlr.org/papers/v11/hyvarinen10a.html), Sections 2.2, 4 and 5.1.
+- S. Shimizu, P. O. Hoyer, A. Hyvärinen, and A. Kerminen, *A linear non-Gaussian acyclic model for causal discovery*, Journal of Machine Learning Research 7 (2006), 2003–2030, [JMLR](https://jmlr.org/papers/v7/shimizu06a.html), Section 3 and Appendix A (Lemma 1).
 - J. Eriksson and V. Koivunen, *Identifiability, separability, and uniqueness of linear ICA models*, IEEE Signal Processing Letters 11 (2004), 601–604, [DOI:10.1109/LSP.2004.830118](https://doi.org/10.1109/LSP.2004.830118), Theorem 1.
 - P. Comon, *Independent component analysis, a new concept?*, Signal Processing 36 (1994), 287–314, [DOI:10.1016/0165-1684(94)90029-9](https://doi.org/10.1016/0165-1684(94)90029-9), Section 2, Theorem 11.

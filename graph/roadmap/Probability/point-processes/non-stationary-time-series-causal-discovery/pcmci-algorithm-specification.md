@@ -25,5 +25,5 @@ where $\widehat{\mathcal{P}}_{p_X}(X_{t-\tau}^{(i)})$ consists of the time-shift
 
 ## Sources
 
-- J. Runge, P. Nowack, M. Kretschmer, S. Flaxman, and D. Sejdinovic, *Detecting and quantifying causal associations in large nonlinear time series datasets*, Science Advances 5 (2019), eaau4996, [DOI:10.1126/sciadv.aau4996](https://doi.org/10.1126/sciadv.aau4996), Section 2 and Supplementary Algorithms S1–S2.
+- J. Runge, P. Nowack, M. Kretschmer, S. Flaxman, and D. Sejdinovic, *Detecting and quantifying causal associations in large nonlinear time series datasets*, Science Advances 5 (2019), eaau4996, [DOI:10.1126/sciadv.aau4996](https://doi.org/10.1126/sciadv.aau4996) ([PMC6881151](https://pmc.ncbi.nlm.nih.gov/articles/PMC6881151/)), Section 2 and Supplementary Algorithms S1–S2.
 - J. Runge, *Discovering contemporaneous and lagged causal relations in autocorrelated nonlinear time series datasets*, Proceedings of the 36th Conference on Uncertainty in Artificial Intelligence (UAI 2020), PMLR 124 (2020), 1388–1397, [PMLR](https://proceedings.mlr.press/v124/runge20a.html), Section 3.

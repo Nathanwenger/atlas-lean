@@ -30,9 +30,9 @@ $$
 
 ## Expansion
 
-A good expansion states the intermediate results behind PCMCI and $\mathrm{PCMCI}^+$ consistency as Runge et al. (2019, Supplementary Material Section S3.2, Theorem 1 and Lemma 2) and Runge (2020, Section 3.2, Theorem 1, and Section 4) state them, with locators: the oracle $\mathrm{PC}_1$ superset guarantee, the MCI false-positive elimination lemma, the contemporaneous adjacency soundness and CPDAG orientation results for $\mathrm{PCMCI}^+$, and the asymptotic lifting under consistent conditional-independence tests. It states no claim that the cited sources do not state.
+A good expansion states the intermediate results behind PCMCI and $\mathrm{PCMCI}^+$ consistency as Runge et al. (2019, Supplementary Material Section S3.2, Theorem 1 and Lemma 2) and Runge (2020, Section 3.2, Theorems 1 and 2, and Section 4) state them, with locators: the oracle $\mathrm{PC}_1$ superset guarantee, the MCI false-positive elimination lemma, the contemporaneous adjacency soundness and CPDAG orientation results for $\mathrm{PCMCI}^+$, and the asymptotic lifting under consistent conditional-independence tests. It states no claim that the cited sources do not state.
 
 ## Sources
 
-- J. Runge, P. Nowack, M. Kretschmer, S. Flaxman, and D. Sejdinovic, *Detecting and quantifying causal associations in large nonlinear time series datasets*, Science Advances 5 (2019), eaau4996, [DOI:10.1126/sciadv.aau4996](https://doi.org/10.1126/sciadv.aau4996), Supplementary Material Section S3.2, Theorem 1.
-- J. Runge, *Discovering contemporaneous and lagged causal relations in autocorrelated nonlinear time series datasets*, Proceedings of the 36th Conference on Uncertainty in Artificial Intelligence (UAI 2020), PMLR 124 (2020), 1388–1397, [PMLR](https://proceedings.mlr.press/v124/runge20a.html), Section 3.2 (Theorem 1) and Section 4.
+- J. Runge, P. Nowack, M. Kretschmer, S. Flaxman, and D. Sejdinovic, *Detecting and quantifying causal associations in large nonlinear time series datasets*, Science Advances 5 (2019), eaau4996, [DOI:10.1126/sciadv.aau4996](https://doi.org/10.1126/sciadv.aau4996) ([PMC6881151](https://pmc.ncbi.nlm.nih.gov/articles/PMC6881151/)), Supplementary Material Section S3.2, Theorem 1.
+- J. Runge, *Discovering contemporaneous and lagged causal relations in autocorrelated nonlinear time series datasets*, Proceedings of the 36th Conference on Uncertainty in Artificial Intelligence (UAI 2020), PMLR 124 (2020), 1388–1397, [PMLR](https://proceedings.mlr.press/v124/runge20a.html), Section 3.2 (Theorems 1 and 2) and Section 4.

@@ -16,7 +16,7 @@ $$
 
 with reduced-form coefficients $\Phi_\ell = (I_d - B_0)^{-1} B_\ell$, reduced-form innovations $u_t = (I_d - B_0)^{-1} \varepsilon_t$, and reduced-form moving-average matrices $\tilde{\Theta}_m = (I_d - B_0)^{-1} \Theta_m (I_d - B_0)$.
 
-For a $\mathrm{SVAR}(p)$ process ($q = 0$), the **full time-series graph** $\mathcal{G}_{\mathrm{full}}$ is the infinite DAG on vertex set $V \times \mathbb{Z}$ ($V = \{1, \dots, d\}$) containing a directed edge $(j, t - \ell) \to (i, t)$ for $\ell \in \{0, 1, \dots, p\}$ if and only if $(B_\ell)_{ij} \ne 0$. Its **summary graph** $\mathcal{G}_{\mathrm{sum}}$ on $V$ contains a directed edge $j \to i$ whenever $(B_\ell)_{ij} \ne 0$ for at least one $\ell \in \{0, \dots, p\}$.
+For a $\mathrm{SVAR}(p)$ process ($q = 0$), the **full time-series graph** $\mathcal{G}_{\mathrm{full}}$ is the infinite DAG on vertex set $V \times \mathbb{Z}$ ($V = \{1, \dots, d\}$) containing a directed edge $(j, t - \ell) \to (i, t)$ for $\ell \in \{0, 1, \dots, p\}$ if and only if $(B_\ell)_{ij} \ne 0$. Its **summary graph** $\mathcal{G}_{\mathrm{sum}}$ on $V$ contains a directed edge $j \to i$, for $j \ne i$, whenever $(B_\ell)_{ij} \ne 0$ for at least one $\ell \in \{0, \dots, p\}$.
 
 ## Depends on
 
@@ -31,4 +31,4 @@ For a $\mathrm{SVAR}(p)$ process ($q = 0$), the **full time-series graph** $\mat
 ## Sources
 
 - H. Lütkepohl, *New Introduction to Multiple Time Series Analysis*, Springer (2005), [DOI:10.1007/978-3-540-27752-1](https://doi.org/10.1007/978-3-540-27752-1), Chapter 9, Section 9.1 and Chapter 11.
-- J. Peters, D. Janzing, and B. Schölkopf, *Elements of Causal Inference: Foundations and Learning Algorithms*, MIT Press (2017), [MIT Press](https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/), Chapter 10, Section 10.2.
+- J. Peters, D. Janzing, and B. Schölkopf, *Elements of Causal Inference: Foundations and Learning Algorithms*, MIT Press (2017), [MIT Press](https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/), Chapter 10, Sections 10.1–10.2.

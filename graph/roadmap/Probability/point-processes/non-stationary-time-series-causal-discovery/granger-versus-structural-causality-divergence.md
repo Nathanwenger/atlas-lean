@@ -19,4 +19,4 @@ Suppose all $d$ series are observed and $B_0 = 0$. Then the reduced-form matrice
 ## Sources
 
 - M. Eichler, *Causal inference in time series analysis*, in C. Berzuini, P. Dawid, and L. Bernardinelli (eds.), *Causality: Statistical Perspectives and Applications*, Wiley (2012), [DOI:10.1002/9781119945710.ch22](https://doi.org/10.1002/9781119945710.ch22), Chapter 22, Sections 22.2–22.3.
-- J. Peters, D. Janzing, and B. Schölkopf, *Elements of Causal Inference: Foundations and Learning Algorithms*, MIT Press (2017), [MIT Press](https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/), Chapter 10, Section 10.3.3.
+- J. Peters, D. Janzing, and B. Schölkopf, *Elements of Causal Inference: Foundations and Learning Algorithms*, MIT Press (2017), [MIT Press](https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/), Chapter 10, Sections 10.3.1–10.3.3.

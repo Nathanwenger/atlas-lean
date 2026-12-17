@@ -1,8 +1,8 @@
 # Causal tail coefficient for heavy-tailed time series
 
-In stationary heavy-tailed time series whose second moments may fail to exist ($\alpha \in (0, 2)$), directional extremal causality over a lag horizon $p \ge 0$ is quantified by the time-series causal tail coefficient $\Gamma^{\mathrm{time}}_{\mathbf{X} \to \mathbf{Y}}(p)$ taking the maximum future rank inside the conditional expectation.
+In stationary heavy-tailed time series (no moment assumptions), directional extremal causality over an extremal delay $p \ge 1$ is quantified by the time-series causal tail coefficient $\Gamma^{\mathrm{time}}_{\mathbf{X} \to \mathbf{Y}}(p)$ taking the maximum future rank inside the conditional expectation.
 
-Let $(\mathbf{X}, \mathbf{Y}) = ((X_t, Y_t))_{t \in \mathbb{Z}}$ be a strictly stationary bivariate discrete-time stochastic process with continuous marginal cumulative distribution functions $F_X$ and $F_Y$ and regularly varying upper tails of index $\alpha > 0$. For a nonnegative integer lag horizon $p \in \mathbb{N} \cup \{0\}$, the **causal tail coefficient for time series** from $\mathbf{X}$ to $\mathbf{Y}$ with extremal delay $p$ is defined as
+Let $(\mathbf{X}, \mathbf{Y}) = ((X_t, Y_t))_{t \in \mathbb{Z}}$ be a strictly stationary bivariate discrete-time stochastic process with continuous marginal cumulative distribution functions $F_X$ and $F_Y$ and regularly varying upper tails of index $\alpha > 0$. For an extremal delay $p \in \mathbb{N} = \{1, 2, \dots\}$, the **causal tail coefficient for time series** from $\mathbf{X}$ to $\mathbf{Y}$ with extremal delay $p$ is defined as
 
 $$
 \Gamma^{\mathrm{time}}_{\mathbf{X} \to \mathbf{Y}}(p) = \lim_{u \to 1^-} \mathbb{E}\Bigl[\max\bigl\{F_Y(Y_0), F_Y(Y_1), \dots, F_Y(Y_p)\bigr\} \;\Big|\; F_X(X_0) > u\Bigr] \in [0, 1],
@@ -14,7 +14,7 @@ $$
 \Gamma^{\mathrm{time}, -0}_{\mathbf{X} \to \mathbf{Y}}(p) = \lim_{u \to 1^-} \mathbb{E}\Bigl[\max\bigl\{F_Y(Y_1), \dots, F_Y(Y_p)\bigr\} \;\Big|\; F_X(X_0) > u\Bigr] \in [0, 1].
 $$
 
-Both coefficients are invariant under strictly increasing marginal transformations and are nondecreasing in $p$. For a heavy-tailed $\mathrm{VAR}(q)$ process with i.i.d. regularly varying innovations of index $\alpha \in (0, 2)$ (where $\operatorname{Var}(X_t) = \infty$, invalidating ordinary second-moment Yule–Walker and partial-correlation Granger tests), the causal $\mathrm{MA}(\infty)$ expansion $X_t = \sum_{k=0}^\infty \Psi_k \varepsilon_{t-k}$ still converges almost surely whenever $\sum_{k=0}^\infty \|\Psi_k\|^\delta < \infty$ for some $\delta < \min(1, \alpha)$.
+The coefficient $\Gamma^{\mathrm{time}}_{\mathbf{X} \to \mathbf{Y}}(p)$ is invariant under strictly increasing transformations of the margins, and $\Gamma^{\mathrm{time}, -0}_{\mathbf{X} \to \mathbf{Y}}(p) \le \Gamma^{\mathrm{time}}_{\mathbf{X} \to \mathbf{Y}}(p) \le \Gamma^{\mathrm{time}}_{\mathbf{X} \to \mathbf{Y}}(p+1)$. In the heavy-tailed $\mathrm{VAR}(q)$ model of Bodik, Paluš and Pawlas (a stable bivariate $\mathrm{VAR}(q)$ with non-negative coefficients and i.i.d. innovations $\varepsilon^X_t, \varepsilon^Y_t$ regularly varying of index $\alpha > 0$; no moments are assumed), the coefficients of the causal representation $X_t = \sum_{i \ge 0} a_i \varepsilon^X_{t-i} + \sum_{i \ge 0} c_i \varepsilon^Y_{t-i}$, $Y_t = \sum_{i \ge 0} b_i \varepsilon^Y_{t-i} + \sum_{i \ge 0} d_i \varepsilon^X_{t-i}$ are assumed to satisfy $\sum_{i \ge 0} a_i^{\alpha - \delta} < \infty$, and likewise for $b_i$, $c_i$ and $d_i$, for some $\delta > 0$; this assumption ensures almost-sure summability of these sums and stationarity.
 
 ## Depends on
 
